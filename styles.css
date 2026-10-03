@@ -1,30 +1,40 @@
 /* ==========================================================================
-   PURE NEUBRUTALISM DESIGN SYSTEM — MAXIMAL UPGRADE
+   PURE NEUBRUTALISM DESIGN SYSTEM — V10.0 CINEMATIC ENHANCEMENT
+   Locked palette: #F7F7F6 / #1A1D20 / #E9C46A / #E76F51 / #2A9D8F
    ========================================================================== */
 
 /* --- TOKENS & RESET --- */
 :root {
-  /* Core Palette */
+  /* Core Palette — LOCKED */
   --c-white: #F7F7F6;
   --c-black: #1A1D20;
   --c-yellow: #E9C46A;
   --c-red: #E76F51;
   --c-blue: #2A9D8F;
   
-  /* Typography */
+  /* Typography — LOCKED */
   --font-display: 'Anton', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* Structure */
+  /* Structure — LOCKED */
   --border: 2px solid var(--c-black);
   --shadow: 4px 4px 0px var(--c-black);
   --shadow-sm: 2px 2px 0px var(--c-black);
   --transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-  --space-unit: 0.5rem; /* 8px base */
+  --space-unit: 0.5rem;
 
-  /* Easing */
+  /* Easing — LOCKED + ENHANCED */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Motion System Primitives */
+  --motion-fast: 0.2s;
+  --motion-medium: 0.5s;
+  --motion-slow: 0.8s;
+  --motion-cinematic: 1.2s;
+  --stagger-base: 80ms;
 }
 
 * {
@@ -81,11 +91,6 @@ body {
 /* Prose width cap for readability */
 .prose-cap {
   max-width: 65ch;
-}
-
-/* Text Stroke Effect */
-.text-stroke {
-  /* Clean — no stroke */
 }
 
 /* --- COLOR UTILITIES --- */
@@ -215,7 +220,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 0.75rem 1.5rem;
-  min-height: 44px; /* Touch target minimum */
+  min-height: 44px;
   min-width: 44px;
   border: var(--border);
   box-shadow: var(--shadow);
@@ -223,7 +228,10 @@ body {
   font-size: 1.5rem;
   text-transform: uppercase;
   text-decoration: none;
-  transition: var(--transition);
+  transition: transform var(--motion-fast) var(--ease-out-expo),
+              box-shadow var(--motion-fast) var(--ease-out-expo),
+              background-color var(--motion-fast) var(--ease-out-expo),
+              color var(--motion-fast) var(--ease-out-expo);
   position: relative;
   overflow: hidden;
 }
@@ -250,7 +258,8 @@ body {
 }
 
 .hover-push {
-  transition: transform 0.2s var(--ease-out-expo), box-shadow 0.2s var(--ease-out-expo);
+  transition: transform var(--motion-fast) var(--ease-out-expo),
+              box-shadow var(--motion-fast) var(--ease-out-expo);
 }
 .hover-push:hover {
   transform: translate(-2px, -2px);
@@ -265,24 +274,77 @@ body {
 .brutal-card {
   border: var(--border);
   box-shadow: var(--shadow);
+  position: relative;
 }
 
-/* --- SCROLL-REVEAL ANIMATIONS --- */
+/* --- SCROLL-REVEAL ANIMATIONS (ENHANCED WITH VARIANTS) --- */
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
     opacity: 0;
     transform: translateY(30px);
-    transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+    transition: opacity var(--motion-slow) var(--ease-cinematic),
+                transform var(--motion-slow) var(--ease-cinematic),
+                filter var(--motion-slow) var(--ease-cinematic);
   }
   .reveal.revealed {
     opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
+    filter: blur(0);
+  }
+  /* Variant: slide from left */
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity var(--motion-slow) var(--ease-cinematic),
+                transform var(--motion-slow) var(--ease-cinematic);
+  }
+  .reveal-left.revealed {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  /* Variant: slide from right */
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity var(--motion-slow) var(--ease-cinematic),
+                transform var(--motion-slow) var(--ease-cinematic);
+  }
+  .reveal-right.revealed {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  /* Variant: scale up */
+  .reveal-scale {
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity var(--motion-slow) var(--ease-cinematic),
+                transform var(--motion-slow) var(--ease-cinematic);
+  }
+  .reveal-scale.revealed {
+    opacity: 1;
+    transform: scale(1);
+  }
+  /* Variant: blur reveal */
+  .reveal-blur {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(20px);
+    transition: opacity var(--motion-slow) var(--ease-cinematic),
+                transform var(--motion-slow) var(--ease-cinematic),
+                filter var(--motion-slow) var(--ease-cinematic);
+  }
+  .reveal-blur.revealed {
+    opacity: 1;
+    filter: blur(0);
     transform: translateY(0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-blur {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
+    transition: none !important;
   }
 }
 
@@ -320,6 +382,12 @@ body {
   font-family: var(--font-mono);
   font-weight: 800;
   text-transform: uppercase;
+  transition: transform var(--motion-fast) var(--ease-out-expo),
+              box-shadow var(--motion-fast) var(--ease-out-expo);
+}
+.brutal-tag:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0px var(--c-black);
 }
 
 /* Inputs */
@@ -339,6 +407,11 @@ body {
   box-shadow: var(--shadow);
   transform: translate(-2px, -2px);
 }
+/* Keyboard focus ring for accessibility */
+.brutal-input:focus-visible {
+  outline: 3px solid var(--c-blue);
+  outline-offset: 2px;
+}
 
 /* --- SCROLL PROGRESS --- */
 .scroll-progress {
@@ -346,15 +419,37 @@ body {
   top: 0;
   left: 0;
   height: 3px;
-  background-color: var(--c-red);
+  background: linear-gradient(90deg, var(--c-red), var(--c-yellow), var(--c-blue));
   width: 0%;
   z-index: 10000;
   transition: none;
 }
 
-/* --- SPECIFIC SECTIONS --- */
+/* ==========================================================================
+   POINTER SPOTLIGHT — Follows cursor, uses existing accent at low opacity
+   ========================================================================== */
+.pointer-spotlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(231, 111, 81, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  will-change: transform;
+}
+.pointer-spotlight.visible {
+  opacity: 1;
+}
 
-/* Navbar */
+/* ==========================================================================
+   NAVBAR — Enhanced with active section indicator
+   ========================================================================== */
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -370,6 +465,13 @@ body {
               padding 0.4s var(--ease-out-expo),
               border-color 0.4s var(--ease-out-expo);
   border-bottom: var(--border);
+}
+
+/* Scrolled state — subtle backdrop blur */
+.navbar.scrolled {
+  background-color: rgba(247, 247, 246, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .navbar-header {
@@ -436,6 +538,19 @@ body {
 .nav-link:hover::after {
   transform: scaleX(1);
 }
+/* Active section indicator */
+.nav-link.active {
+  color: var(--c-red);
+}
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+/* Keyboard focus for nav links */
+.nav-link:focus-visible {
+  outline: 3px solid var(--c-blue);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
 
 /* Marquee */
 .marquee {
@@ -457,10 +572,27 @@ body {
   100% { transform: translateX(-50%); }
 }
 
-/* Hero Section */
+/* ==========================================================================
+   HERO SECTION — Cinematic Enhancement
+   ========================================================================== */
 .hero {
   position: relative;
   overflow: hidden;
+}
+
+/* Background grid layer */
+.hero-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(26, 29, 32, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 29, 32, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* Scan-line texture on hero */
@@ -480,6 +612,28 @@ body {
   );
   pointer-events: none;
   z-index: 1;
+}
+
+/* Ambient glow — subtle gradient using existing palette */
+.hero-ambient {
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 60%;
+  height: 80%;
+  background: radial-gradient(ellipse, rgba(231, 111, 81, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-ambient-2 {
+  position: absolute;
+  bottom: -10%;
+  left: -10%;
+  width: 50%;
+  height: 60%;
+  background: radial-gradient(ellipse, rgba(42, 157, 143, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* Hero canvas sits behind content */
@@ -504,37 +658,59 @@ body {
   max-width: 100vw;
 }
 
+/* Hero title — word-by-word cinematic reveal */
 .hero-title {
   font-size: clamp(2.5rem, 10vw, 8rem);
-  line-height: 0.9;
+  line-height: 1;
   margin-bottom: 1rem;
-  /* Text-clipped animated gradient */
+  padding-bottom: 0.1em;
+  color: var(--c-black);
+  white-space: nowrap;
+  overflow: visible;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-title {
+    animation: none;
+  }
+}
+
+/* Individual word reveal in hero title */
+.hero-title .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(110%);
+  filter: blur(8px);
   background: linear-gradient(
     135deg,
     var(--c-black) 0%,
-    var(--c-red) 25%,
-    var(--c-black) 50%,
-    var(--c-blue) 75%,
-    var(--c-black) 100%
+    var(--c-red) 40%,
+    var(--c-blue) 100%
   );
   background-size: 300% 300%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: gradient-shift 8s ease infinite;
+  transition: opacity var(--motion-cinematic) var(--ease-cinematic),
+              transform var(--motion-cinematic) var(--ease-cinematic),
+              filter var(--motion-cinematic) var(--ease-cinematic);
 }
 @keyframes gradient-shift {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
+.hero-title .word.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
 @media (prefers-reduced-motion: reduce) {
-  .hero-title {
-    background: none;
-    -webkit-background-clip: unset;
-    background-clip: unset;
-    -webkit-text-fill-color: var(--c-black);
-    animation: none;
+  .hero-title .word {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
   }
 }
 
@@ -544,29 +720,76 @@ body {
   align-items: flex-start;
 }
 
-/* Typewriter effect — JS handles text insertion, CSS only handles cursor */
-.typewriter {
-  border-right: 3px solid var(--c-red);
-  animation: typewriter-cursor 0.7s step-end infinite;
-  min-height: 1.65em;
+/* Hero subtitle — smooth line reveal (replaces typewriter) */
+.hero-sub {
+  opacity: 0;
+  transform: translateY(20px);
+  filter: blur(4px);
+  transition: opacity var(--motion-cinematic) var(--ease-cinematic),
+              transform var(--motion-cinematic) var(--ease-cinematic),
+              filter var(--motion-cinematic) var(--ease-cinematic);
 }
-.typewriter.done {
-  border-right: none;
-  animation: none;
-}
-@keyframes typewriter-cursor {
-  50% { border-color: transparent; }
+.hero-sub.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
 }
 @media (prefers-reduced-motion: reduce) {
-  .typewriter {
-    border-right: none;
-    animation: none;
+  .hero-sub {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
   }
 }
 
-/* Project cards hover effects */
+/* Hero actions stagger */
+.hero-actions {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.8s var(--ease-cinematic) 0.2s,
+              transform 0.8s var(--ease-cinematic) 0.2s;
+}
+.hero-actions.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-actions {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   PROJECT CARDS — Enhanced with 3D tilt & pointer highlight
+   ========================================================================== */
 .project-card {
-  transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo);
+  transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
+  will-change: transform;
+  overflow: hidden;
+}
+/* Pointer highlight overlay */
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(233, 196, 106, 0.08),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out-expo);
+  pointer-events: none;
+  z-index: 1;
+}
+.project-card:hover::before {
+  opacity: 1;
 }
 .project-card:hover {
   transform: translateY(-4px);
@@ -575,6 +798,12 @@ body {
 .project-card:hover .project-arrow {
   transform: translate(3px, -3px);
 }
+/* Ensure card content is above the highlight */
+.project-card > div {
+  position: relative;
+  z-index: 2;
+}
+
 .project-arrow {
   transition: transform 0.3s var(--ease-out-expo);
   display: inline-block;
@@ -601,10 +830,15 @@ body {
   text-transform: uppercase;
   color: var(--c-blue);
   padding: 0.5rem 0;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 .project-expand-btn:hover {
   color: var(--c-red);
+  transform: translateX(4px);
+}
+.project-expand-btn:focus-visible {
+  outline: 3px solid var(--c-blue);
+  outline-offset: 2px;
 }
 
 /* Timeline progress line */
@@ -642,11 +876,14 @@ body {
   height: 13px;
   border: var(--border);
   background-color: var(--c-white);
-  transition: background-color 0.3s var(--ease-out-expo), border-color 0.3s var(--ease-out-expo);
+  transition: background-color 0.4s var(--ease-out-expo),
+              border-color 0.4s var(--ease-out-expo),
+              transform 0.4s var(--ease-spring);
 }
 .timeline-node.active::before {
   background-color: var(--c-red);
   border-color: var(--c-red);
+  transform: scale(1.3);
 }
 
 /* About parallax wrapper */
@@ -726,7 +963,7 @@ img.lazy-loaded.loaded {
   background-color: var(--c-red);
 }
 
-/* Cert carousel on mobile */
+/* Cert grid */
 .cert-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -734,7 +971,20 @@ img.lazy-loaded.loaded {
   justify-items: center;
 }
 
-/* Custom cursor (desktop only) */
+/* Cert card verification affordance */
+.cert-grid article {
+  transition: transform var(--motion-fast) var(--ease-out-expo),
+              box-shadow var(--motion-fast) var(--ease-out-expo);
+  cursor: default;
+}
+.cert-grid article:hover {
+  transform: translateY(-3px);
+  box-shadow: 5px 5px 0px var(--c-black);
+}
+
+/* ==========================================================================
+   CUSTOM CURSOR — Enhanced with multiple states
+   ========================================================================== */
 .custom-cursor {
   position: fixed;
   width: 24px;
@@ -743,11 +993,11 @@ img.lazy-loaded.loaded {
   border-radius: 50%;
   pointer-events: none;
   z-index: 99999;
-  transition: width 0.2s var(--ease-out-expo),
-              height 0.2s var(--ease-out-expo),
-              border-color 0.2s var(--ease-out-expo),
-              background-color 0.2s var(--ease-out-expo),
-              opacity 0.2s var(--ease-out-expo);
+  transition: width var(--motion-fast) var(--ease-spring),
+              height var(--motion-fast) var(--ease-spring),
+              border-color var(--motion-fast) var(--ease-out-expo),
+              background-color var(--motion-fast) var(--ease-out-expo),
+              opacity var(--motion-fast) var(--ease-out-expo);
   transform: translate(-50%, -50%);
   mix-blend-mode: difference;
   opacity: 0;
@@ -755,11 +1005,26 @@ img.lazy-loaded.loaded {
 .custom-cursor.visible {
   opacity: 1;
 }
+/* Default hover state — interactive elements */
 .custom-cursor.hovering {
   width: 48px;
   height: 48px;
   border-color: var(--c-yellow);
   background-color: rgba(233, 196, 106, 0.15);
+}
+/* Project hover state */
+.custom-cursor.cursor-project {
+  width: 60px;
+  height: 60px;
+  border-color: var(--c-blue);
+  background-color: rgba(42, 157, 143, 0.1);
+}
+/* External link state */
+.custom-cursor.cursor-external {
+  width: 40px;
+  height: 40px;
+  border-color: var(--c-red);
+  background-color: rgba(231, 111, 81, 0.1);
 }
 
 /* Crosshair lines */
@@ -768,7 +1033,8 @@ img.lazy-loaded.loaded {
   content: '';
   position: absolute;
   background-color: var(--c-red);
-  transition: background-color 0.2s var(--ease-out-expo);
+  transition: background-color var(--motion-fast) var(--ease-out-expo),
+              opacity var(--motion-fast) var(--ease-out-expo);
 }
 .custom-cursor::before {
   width: 1px;
@@ -787,6 +1053,40 @@ img.lazy-loaded.loaded {
 .custom-cursor.hovering::before,
 .custom-cursor.hovering::after {
   background-color: var(--c-yellow);
+}
+.custom-cursor.cursor-project::before,
+.custom-cursor.cursor-project::after {
+  background-color: var(--c-blue);
+  opacity: 0.6;
+}
+.custom-cursor.cursor-external::before,
+.custom-cursor.cursor-external::after {
+  background-color: var(--c-red);
+}
+
+/* ==========================================================================
+   CONTACT SECTION — Enhanced depth
+   ========================================================================== */
+.contact {
+  position: relative;
+  overflow: hidden;
+}
+.contact-bg-depth {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(26, 29, 32, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 29, 32, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+.contact > .grid-container {
+  position: relative;
+  z-index: 1;
 }
 
 /* Contact form states */
@@ -864,7 +1164,187 @@ img.lazy-loaded.loaded {
   filter: grayscale(0%);
 }
 
-/* Responsive adjustments */
+/* ==========================================================================
+   COMMAND PALETTE — Quick navigation
+   ========================================================================== */
+.command-palette-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(26, 29, 32, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 100000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 20vh;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease-out-expo);
+}
+.command-palette-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+.command-palette {
+  background: var(--c-white);
+  border: 3px solid var(--c-black);
+  box-shadow: 8px 8px 0px var(--c-black);
+  width: 100%;
+  max-width: 540px;
+  overflow: hidden;
+}
+.command-palette-header {
+  padding: 1rem 1.5rem;
+  border-bottom: var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--c-yellow);
+}
+.command-palette-header input {
+  flex: 1;
+  background: none;
+  border: none;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 1rem;
+  outline: none;
+  text-transform: uppercase;
+}
+.command-palette-header .cmd-icon {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.75rem;
+  background: var(--c-black);
+  color: var(--c-white);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--c-black);
+}
+.command-palette-list {
+  list-style: none;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.command-palette-list li {
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(26, 29, 32, 0.1);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.command-palette-list li:hover,
+.command-palette-list li.active {
+  background-color: var(--c-red);
+  color: var(--c-white);
+}
+.command-palette-list li .cmd-key {
+  font-size: 0.65rem;
+  background: rgba(26, 29, 32, 0.1);
+  padding: 0.15rem 0.4rem;
+  border: 1px solid rgba(26, 29, 32, 0.2);
+}
+.command-palette-list li:hover .cmd-key,
+.command-palette-list li.active .cmd-key {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--c-white);
+}
+
+/* ==========================================================================
+   SECTION BORDER ACCENTS — Visual rhythm between sections
+   ========================================================================== */
+section {
+  position: relative;
+}
+
+/* Skills section — subtle border glow on tags */
+.skill-group {
+  transition: transform var(--motion-fast) var(--ease-out-expo),
+              box-shadow var(--motion-fast) var(--ease-out-expo);
+}
+.skill-group:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--c-black);
+}
+
+/* Capability cards — enhanced hover */
+.capability-card {
+  transition: transform var(--motion-fast) var(--ease-out-expo),
+              box-shadow var(--motion-fast) var(--ease-out-expo);
+}
+.capability-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--c-black);
+}
+
+/* Company stats — counter animation target */
+.company-stats .brutal-card {
+  transition: transform var(--motion-fast) var(--ease-out-expo),
+              box-shadow var(--motion-fast) var(--ease-out-expo);
+}
+.company-stats .brutal-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--c-black);
+}
+
+/* Achievement cards — enhanced */
+.achievements .brutal-card {
+  transition: transform var(--motion-fast) var(--ease-out-expo),
+              box-shadow var(--motion-fast) var(--ease-out-expo),
+              border-color var(--motion-fast) var(--ease-out-expo);
+}
+.achievements .brutal-card:hover {
+  border-color: var(--c-red);
+}
+
+/* ==========================================================================
+   TEXT SCRAMBLE — For technical labels
+   ========================================================================== */
+.scramble-text {
+  display: inline-block;
+}
+
+/* ==========================================================================
+   KEYBOARD FOCUS GLOBAL STYLES
+   ========================================================================== */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--c-blue);
+  outline-offset: 3px;
+}
+
+/* Skip link for accessibility */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  background: var(--c-red);
+  color: var(--c-white);
+  padding: 1rem 1.5rem;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: var(--border);
+  z-index: 100001;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE — ENHANCED
+   ========================================================================== */
 @media (max-width: 1024px) {
   .main-grid {
     grid-template-columns: 1fr;
@@ -967,11 +1447,62 @@ img.lazy-loaded.loaded {
   .custom-cursor {
     display: none !important;
   }
+  
+  /* Simplified project hover on mobile */
+  .project-card::before {
+    display: none;
+  }
+
+  /* No pointer spotlight on mobile */
+  .pointer-spotlight {
+    display: none !important;
+  }
+
+  /* Command palette full-width on mobile */
+  .command-palette {
+    max-width: calc(100% - 2rem);
+    margin: 0 1rem;
+  }
 }
 
 /* Hide custom cursor on touch devices */
 @media (pointer: coarse) {
   .custom-cursor {
     display: none !important;
+  }
+  .pointer-spotlight {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION — Comprehensive fallbacks
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .marquee-content {
+    animation: none !important;
+  }
+  .pointer-spotlight {
+    display: none !important;
+  }
+  .custom-cursor {
+    display: none !important;
+  }
+  .scroll-progress {
+    background: var(--c-red);
+  }
+  .hero-sub {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .hero-actions {
+    opacity: 1;
+    transform: none;
   }
 }

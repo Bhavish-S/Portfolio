@@ -1,6 +1,6 @@
 // ==========================================================================
-// PORTFOLIO — MAXIMAL INTERACTIONS
-// Phases 3, 4, 5, 7 — Motion, Hover, Visual, Advanced Effects
+// PORTFOLIO V10.0 — CINEMATIC INTERACTION LAYER
+// Enhanced: Motion, Cursor, Spotlight, 3D Tilt, Scrollspy, Command Palette
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const isTouch = window.matchMedia('(pointer: coarse)').matches;
 
   // ========================================================================
-  // PHASE 3 — SCROLL PROGRESS BAR
+  // SCROLL PROGRESS BAR (gradient)
   // ========================================================================
   const scrollProgress = document.querySelector('.scroll-progress');
   if (scrollProgress) {
@@ -20,18 +20,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ========================================================================
-  // PHASE 3 — INTERSECTION OBSERVER SCROLL REVEAL (staggered)
+  // INTERSECTION OBSERVER — SCROLL REVEAL (staggered, multi-variant)
   // ========================================================================
+  const revealClasses = ['.reveal', '.reveal-left', '.reveal-right', '.reveal-scale', '.reveal-blur'];
+  
   if (!prefersReducedMotion) {
-    const revealElements = document.querySelectorAll('.reveal');
+    const allRevealElements = document.querySelectorAll(revealClasses.join(','));
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          // Stagger children within the same parent
           const parent = entry.target.parentElement;
-          const siblings = Array.from(parent.querySelectorAll('.reveal'));
+          const siblings = Array.from(parent.querySelectorAll(revealClasses.join(',')));
           const index = siblings.indexOf(entry.target);
-          const delay = index * 60; // 60ms stagger
+          const delay = index * 80;
           entry.target.style.transitionDelay = delay + 'ms';
           entry.target.classList.add('revealed');
           revealObserver.unobserve(entry.target);
@@ -39,18 +40,18 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-    revealElements.forEach(el => revealObserver.observe(el));
+    allRevealElements.forEach(el => revealObserver.observe(el));
   } else {
-    // Reduced motion: show everything immediately
-    document.querySelectorAll('.reveal').forEach(el => {
+    document.querySelectorAll(revealClasses.join(',')).forEach(el => {
       el.classList.add('revealed');
       el.style.opacity = '1';
       el.style.transform = 'none';
+      el.style.filter = 'none';
     });
   }
 
   // ========================================================================
-  // PHASE 3 — ABOUT PORTRAIT PARALLAX
+  // ABOUT PORTRAIT PARALLAX
   // ========================================================================
   if (!prefersReducedMotion && !isTouch) {
     const aboutPortrait = document.getElementById('about-portrait');
@@ -60,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const viewHeight = window.innerHeight;
         if (rect.top < viewHeight && rect.bottom > 0) {
           const progress = (viewHeight - rect.top) / (viewHeight + rect.height);
-          const offset = (progress - 0.5) * 60; // ~0.5x parallax
+          const offset = (progress - 0.5) * 60;
           aboutPortrait.style.transform = `translateY(${offset}px)`;
         }
       }, { passive: true });
@@ -68,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ========================================================================
-  // PHASE 3 — TIMELINE PROGRESS LINE
+  // TIMELINE PROGRESS LINE
   // ========================================================================
   if (!prefersReducedMotion) {
     const timelineNodes = document.querySelectorAll('.timeline-node');
@@ -82,7 +83,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     timelineNodes.forEach(node => timelineObserver.observe(node));
 
-    // Animate progress line height based on scroll
     const timelineCols = document.querySelectorAll('.timeline-col');
     window.addEventListener('scroll', () => {
       timelineCols.forEach(col => {
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ========================================================================
-  // PHASE 3 — SMOOTH SCROLLING (vanilla inertia)
+  // SMOOTH SCROLLING
   // ========================================================================
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
@@ -115,9 +115,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ========================================================================
-  // PHASE 4 — MAGNETIC BUTTON PULL (desktop only)
+  // MAGNETIC BUTTON PULL (desktop only)
   // ========================================================================
-  if (!isTouch) {
+  if (!isTouch && !prefersReducedMotion) {
     const magneticBtns = document.querySelectorAll('.magnetic-btn');
     magneticBtns.forEach(btn => {
       btn.addEventListener('mousemove', (e) => {
@@ -133,11 +133,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ========================================================================
-  // PHASE 4 — CLICK RIPPLE ON BUTTONS
+  // CLICK RIPPLE ON BUTTONS
   // ========================================================================
   document.querySelectorAll('.brutal-btn').forEach(btn => {
     btn.addEventListener('click', function (e) {
-      // Remove existing ripples
       const existingRipple = this.querySelector('.ripple');
       if (existingRipple) existingRipple.remove();
 
@@ -155,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ========================================================================
-  // PHASE 4 — BUTTON PRESS STATES
+  // BUTTON PRESS STATES
   // ========================================================================
   const brutalBtns = document.querySelectorAll('.brutal-btn, .brutal-link');
   brutalBtns.forEach(btn => {
@@ -174,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ========================================================================
-  // PHASE 4 — CUSTOM CROSSHAIR CURSOR (desktop only)
+  // CUSTOM CURSOR — Enhanced with multiple states (desktop only)
   // ========================================================================
   if (!isTouch && !prefersReducedMotion) {
     const cursor = document.querySelector('.custom-cursor');
@@ -204,17 +203,76 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       animateCursor();
 
-      // Scale up on hover over interactive elements
-      const interactives = document.querySelectorAll('a, button, input, textarea, .brutal-btn, .brutal-card, .project-card, .hover-push');
+      // State: general interactive elements
+      const interactives = document.querySelectorAll('a, button, input, textarea, .brutal-btn, .hover-push');
       interactives.forEach(el => {
-        el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
-        el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+        el.addEventListener('mouseenter', () => {
+          cursor.classList.remove('cursor-project', 'cursor-external');
+          cursor.classList.add('hovering');
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.classList.remove('hovering', 'cursor-project', 'cursor-external');
+        });
+      });
+
+      // State: project cards
+      document.querySelectorAll('.project-card').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursor.classList.remove('hovering', 'cursor-external');
+          cursor.classList.add('cursor-project');
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.classList.remove('cursor-project');
+        });
+      });
+
+      // State: external links
+      document.querySelectorAll('a[target="_blank"]').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursor.classList.remove('hovering', 'cursor-project');
+          cursor.classList.add('cursor-external');
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.classList.remove('cursor-external');
+        });
       });
     }
   }
 
   // ========================================================================
-  // PHASE 4 — CONTACT FORM SUBMIT ANIMATION
+  // POINTER SPOTLIGHT — Follows cursor at low opacity (desktop only)
+  // ========================================================================
+  if (!isTouch && !prefersReducedMotion) {
+    const spotlight = document.querySelector('.pointer-spotlight');
+    if (spotlight) {
+      let spotX = 0, spotY = 0;
+      let spotCurrentX = 0, spotCurrentY = 0;
+
+      document.addEventListener('mousemove', (e) => {
+        spotX = e.clientX;
+        spotY = e.clientY;
+        if (!spotlight.classList.contains('visible')) {
+          spotlight.classList.add('visible');
+        }
+      });
+
+      document.addEventListener('mouseleave', () => {
+        spotlight.classList.remove('visible');
+      });
+
+      function animateSpotlight() {
+        spotCurrentX += (spotX - spotCurrentX) * 0.08;
+        spotCurrentY += (spotY - spotCurrentY) * 0.08;
+        spotlight.style.left = spotCurrentX + 'px';
+        spotlight.style.top = spotCurrentY + 'px';
+        requestAnimationFrame(animateSpotlight);
+      }
+      animateSpotlight();
+    }
+  }
+
+  // ========================================================================
+  // CONTACT FORM SUBMIT
   // ========================================================================
   const contactForm = document.getElementById('contact-form');
   const submitBtn = document.getElementById('submit-btn');
@@ -224,7 +282,6 @@ document.addEventListener('DOMContentLoaded', () => {
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       
-      // Show loading state
       submitBtn.classList.add('btn-loading');
       submitBtn.disabled = true;
 
@@ -241,13 +298,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (response.ok) {
-          // Success
           submitBtn.classList.remove('btn-loading');
           contactForm.style.display = 'none';
           formSuccess.classList.add('active');
           contactForm.reset();
         } else {
-          // Error handling
           alert('Oops! There was a problem submitting your form.');
           submitBtn.classList.remove('btn-loading');
           submitBtn.disabled = false;
@@ -261,7 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ========================================================================
-  // PHASE 5 — SMART NAV ON SCROLL
+  // SMART NAV ON SCROLL — Enhanced with backdrop blur state
   // ========================================================================
   const navbar = document.getElementById('navbar');
   let lastScrollY = window.scrollY;
@@ -270,18 +325,56 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
       const currentScrollY = window.scrollY;
       
-      // If scrolled down past 100px, hide the navbar
       if (currentScrollY > 100 && currentScrollY > lastScrollY) {
         navbar.style.transform = 'translateY(-100%)';
-      } 
-      // If scrolling up, or at the very top, show the navbar
-      else {
+      } else {
         navbar.style.transform = 'translateY(0)';
+      }
+
+      // Add scrolled state for backdrop blur
+      if (currentScrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
       }
       
       lastScrollY = currentScrollY;
     }, { passive: true });
   }
+
+  // ========================================================================
+  // SCROLLSPY — Active section indicator in nav
+  // ========================================================================
+  const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+  const sections = [];
+  
+  navLinks.forEach(link => {
+    const id = link.getAttribute('href').substring(1);
+    const section = document.getElementById(id);
+    if (section) {
+      sections.push({ id, element: section, link });
+    }
+  });
+
+  function updateActiveSection() {
+    const scrollY = window.scrollY + 150; // offset for sticky nav
+
+    let activeSection = null;
+    for (let i = sections.length - 1; i >= 0; i--) {
+      if (scrollY >= sections[i].element.offsetTop) {
+        activeSection = sections[i];
+        break;
+      }
+    }
+
+    navLinks.forEach(link => link.classList.remove('active'));
+    if (activeSection) {
+      activeSection.link.classList.add('active');
+    }
+  }
+
+  window.addEventListener('scroll', updateActiveSection, { passive: true });
+  updateActiveSection();
 
   // ========================================================================
   // MOBILE NAVIGATION TOGGLE
@@ -296,9 +389,8 @@ document.addEventListener('DOMContentLoaded', () => {
       navLinksContainer.classList.toggle('nav-open');
     });
 
-    // Close menu when a link is clicked
-    const navLinks = navLinksContainer.querySelectorAll('.nav-link');
-    navLinks.forEach(link => {
+    const mobileNavLinks = navLinksContainer.querySelectorAll('.nav-link');
+    mobileNavLinks.forEach(link => {
       link.addEventListener('click', () => {
         mobileMenuToggle.setAttribute('aria-expanded', 'false');
         navLinksContainer.classList.remove('nav-open');
@@ -307,14 +399,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ========================================================================
-  // PHASE 6 — LIGHTBOX
+  // LIGHTBOX
   // ========================================================================
   const lightbox = document.getElementById('lightbox');
   if (lightbox) {
     const lightboxImg = lightbox.querySelector('img');
     const lightboxClose = lightbox.querySelector('.lightbox-close');
 
-    // Open lightbox on image click
     document.querySelectorAll('[data-lightbox]').forEach(img => {
       img.style.cursor = 'zoom-in';
       img.addEventListener('click', () => {
@@ -344,45 +435,91 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ========================================================================
-  // PHASE 7 — TYPEWRITER EFFECT (hero bio, fires once)
+  // CINEMATIC HERO — Word-by-word reveal (replaces typewriter)
   // ========================================================================
   if (!prefersReducedMotion) {
-    const typewriterEl = document.getElementById('hero-typewriter');
-    if (typewriterEl) {
-      const fullText = typewriterEl.textContent.trim();
-      typewriterEl.textContent = '';
-
-      let charIndex = 0;
-      let lastTime = 0;
-      const charDelay = 18; // ms per character
-
-      function typeStep(timestamp) {
-        if (!lastTime) lastTime = timestamp;
-        const elapsed = timestamp - lastTime;
-
-        if (elapsed >= charDelay && charIndex < fullText.length) {
-          typewriterEl.textContent += fullText.charAt(charIndex);
-          charIndex++;
-          lastTime = timestamp;
-        }
-
-        if (charIndex < fullText.length) {
-          requestAnimationFrame(typeStep);
-        } else {
-          // Typing complete — remove cursor after a beat
-          setTimeout(() => {
-            typewriterEl.classList.add('done');
-          }, 1200);
-        }
-      }
-
-      // Start after a short delay
-      setTimeout(() => requestAnimationFrame(typeStep), 600);
+    // Hero title word reveal
+    const heroTitle = document.querySelector('.hero-title');
+    if (heroTitle) {
+      const words = heroTitle.querySelectorAll('.word');
+      words.forEach((word, i) => {
+        setTimeout(() => {
+          word.classList.add('revealed');
+        }, 300 + i * 200); // stagger 200ms per word
+      });
     }
+
+    // Hero subtitle reveal
+    const heroSub = document.querySelector('.hero-sub');
+    if (heroSub) {
+      setTimeout(() => {
+        heroSub.classList.add('revealed');
+      }, 900);
+    }
+
+    // Hero actions reveal
+    const heroActions = document.querySelector('.hero-actions');
+    if (heroActions) {
+      setTimeout(() => {
+        heroActions.classList.add('revealed');
+      }, 1400);
+    }
+
+    // Hero meta reveal
+    const heroMeta = document.querySelector('.hero-meta');
+    if (heroMeta) {
+      setTimeout(() => {
+        heroMeta.classList.add('revealed');
+      }, 600);
+    }
+  } else {
+    // Show everything immediately for reduced motion
+    document.querySelectorAll('.hero-title .word').forEach(w => w.classList.add('revealed'));
+    const heroSub = document.querySelector('.hero-sub');
+    if (heroSub) heroSub.classList.add('revealed');
+    const heroActions = document.querySelector('.hero-actions');
+    if (heroActions) heroActions.classList.add('revealed');
+    const heroMeta = document.querySelector('.hero-meta');
+    if (heroMeta) heroMeta.classList.add('revealed');
   }
 
   // ========================================================================
-  // PHASE 7 — CANVAS PARTICLE FIELD (hero background, desktop only)
+  // PROJECT CARD 3D TILT — Subtle perspective on hover (desktop only)
+  // ========================================================================
+  if (!isTouch && !prefersReducedMotion) {
+    const projectCards = document.querySelectorAll('.project-card');
+    
+    projectCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        // Max rotation: 3 degrees
+        const rotateX = ((y - centerY) / centerY) * -3;
+        const rotateY = ((x - centerX) / centerX) * 3;
+        
+        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        
+        // Update pointer highlight position via CSS custom properties
+        const percentX = ((x / rect.width) * 100);
+        const percentY = ((y / rect.height) * 100);
+        card.style.setProperty('--mouse-x', percentX + '%');
+        card.style.setProperty('--mouse-y', percentY + '%');
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.setProperty('--mouse-x', '50%');
+        card.style.setProperty('--mouse-y', '50%');
+      });
+    });
+  }
+
+  // ========================================================================
+  // CANVAS PARTICLE FIELD (hero background, desktop only)
   // ========================================================================
   if (!prefersReducedMotion && !isTouch) {
     const canvas = document.getElementById('hero-particles');
@@ -424,9 +561,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const h = hero.offsetHeight;
         ctx.clearRect(0, 0, w, h);
 
-        // Update and draw particles
         particles.forEach((p, i) => {
-          // Cursor reactivity
           const dx = mouseX - p.x;
           const dy = mouseY - p.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
@@ -436,27 +571,21 @@ document.addEventListener('DOMContentLoaded', () => {
             p.vy -= (dy / dist) * force * 0.02;
           }
 
-          // Move
           p.x += p.vx;
           p.y += p.vy;
-
-          // Dampen
           p.vx *= 0.999;
           p.vy *= 0.999;
 
-          // Bounce off edges
           if (p.x < 0 || p.x > w) p.vx *= -1;
           if (p.y < 0 || p.y > h) p.vy *= -1;
           p.x = Math.max(0, Math.min(w, p.x));
           p.y = Math.max(0, Math.min(h, p.y));
 
-          // Draw dot
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
           ctx.fillStyle = 'rgba(26, 29, 32, 0.15)';
           ctx.fill();
 
-          // Draw connecting lines
           for (let j = i + 1; j < particles.length; j++) {
             const p2 = particles[j];
             const lineDx = p.x - p2.x;
@@ -476,7 +605,6 @@ document.addEventListener('DOMContentLoaded', () => {
         requestAnimationFrame(drawParticles);
       }
 
-      // Track mouse within hero
       const heroEl = document.getElementById('hero');
       heroEl.addEventListener('mousemove', (e) => {
         const rect = heroEl.getBoundingClientRect();
@@ -497,5 +625,193 @@ document.addEventListener('DOMContentLoaded', () => {
         createParticles();
       });
     }
+  }
+
+  // ========================================================================
+  // TEXT SCRAMBLE — For section labels/chips
+  // ========================================================================
+  if (!prefersReducedMotion) {
+    const scrambleChars = '!<>-_\\/[]{}—=+*^?#@$%&~';
+    
+    class TextScramble {
+      constructor(el) {
+        this.el = el;
+        this.chars = scrambleChars;
+        this.frame = 0;
+        this.queue = [];
+        this.resolve = null;
+      }
+      
+      setText(newText) {
+        const oldText = this.el.textContent;
+        const length = Math.max(oldText.length, newText.length);
+        this.queue = [];
+        for (let i = 0; i < length; i++) {
+          const from = oldText[i] || '';
+          const to = newText[i] || '';
+          const start = Math.floor(Math.random() * 20);
+          const end = start + Math.floor(Math.random() * 20);
+          this.queue.push({ from, to, start, end });
+        }
+        cancelAnimationFrame(this.frameRequest);
+        this.frame = 0;
+        this.update();
+      }
+      
+      update() {
+        let output = '';
+        let complete = 0;
+        for (let i = 0; i < this.queue.length; i++) {
+          let { from, to, start, end, char } = this.queue[i];
+          if (this.frame >= end) {
+            complete++;
+            output += to;
+          } else if (this.frame >= start) {
+            if (!char || Math.random() < 0.28) {
+              char = this.chars[Math.floor(Math.random() * this.chars.length)];
+              this.queue[i].char = char;
+            }
+            output += char;
+          } else {
+            output += from;
+          }
+        }
+        this.el.textContent = output;
+        if (complete < this.queue.length) {
+          this.frameRequest = requestAnimationFrame(() => this.update());
+          this.frame++;
+        }
+      }
+    }
+
+    // Apply scramble to section chips on reveal
+    const scrambleTargets = document.querySelectorAll('.brutal-chip');
+    const scrambleObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const originalText = el.textContent;
+          const scramble = new TextScramble(el);
+          scramble.setText(originalText);
+          scrambleObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    scrambleTargets.forEach(el => scrambleObserver.observe(el));
+  }
+
+  // ========================================================================
+  // COMMAND PALETTE — Quick navigation (Cmd+K / Ctrl+K)
+  // ========================================================================
+  const cmdOverlay = document.getElementById('command-palette-overlay');
+  const cmdInput = document.getElementById('command-input');
+  const cmdList = document.getElementById('command-list');
+  
+  if (cmdOverlay && cmdInput && cmdList) {
+    const commands = [
+      { label: 'About', key: 'A', action: () => scrollToSection('#about') },
+      { label: 'Skills', key: 'S', action: () => scrollToSection('#skills') },
+      { label: 'Experience', key: 'E', action: () => scrollToSection('#experience') },
+      { label: 'Projects', key: 'W', action: () => scrollToSection('#projects') },
+      { label: 'Certifications', key: 'C', action: () => scrollToSection('#certifications') },
+      { label: 'Contact', key: 'T', action: () => scrollToSection('#contact') },
+      { label: 'Download Resume', key: 'R', action: () => window.open('assets/Bhavish_S_Resume.pdf', '_blank') },
+      { label: 'GitHub', key: 'G', action: () => window.open('https://github.com/Bhavish-S', '_blank') },
+      { label: 'LinkedIn', key: 'L', action: () => window.open('https://www.linkedin.com/in/bhavish-s-/', '_blank') },
+      { label: 'YVB&Co', key: 'Y', action: () => window.open('https://yvb-co.vercel.app/', '_blank') },
+    ];
+
+    let activeIndex = 0;
+    let filteredCommands = [...commands];
+
+    function scrollToSection(selector) {
+      const el = document.querySelector(selector);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    function renderCommands() {
+      cmdList.innerHTML = '';
+      filteredCommands.forEach((cmd, i) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${cmd.label}</span><span class="cmd-key">${cmd.key}</span>`;
+        if (i === activeIndex) li.classList.add('active');
+        li.addEventListener('click', () => {
+          cmd.action();
+          closeCommandPalette();
+        });
+        li.addEventListener('mouseenter', () => {
+          activeIndex = i;
+          renderCommands();
+        });
+        cmdList.appendChild(li);
+      });
+    }
+
+    function openCommandPalette() {
+      cmdOverlay.classList.add('active');
+      cmdInput.value = '';
+      activeIndex = 0;
+      filteredCommands = [...commands];
+      renderCommands();
+      setTimeout(() => cmdInput.focus(), 50);
+    }
+
+    function closeCommandPalette() {
+      cmdOverlay.classList.remove('active');
+      cmdInput.blur();
+    }
+
+    // Keyboard shortcut
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        if (cmdOverlay.classList.contains('active')) {
+          closeCommandPalette();
+        } else {
+          openCommandPalette();
+        }
+      }
+
+      if (!cmdOverlay.classList.contains('active')) return;
+
+      if (e.key === 'Escape') {
+        closeCommandPalette();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activeIndex = (activeIndex + 1) % filteredCommands.length;
+        renderCommands();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeIndex = (activeIndex - 1 + filteredCommands.length) % filteredCommands.length;
+        renderCommands();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (filteredCommands[activeIndex]) {
+          filteredCommands[activeIndex].action();
+          closeCommandPalette();
+        }
+      }
+    });
+
+    // Filter on input
+    cmdInput.addEventListener('input', () => {
+      const query = cmdInput.value.toLowerCase();
+      filteredCommands = commands.filter(cmd => 
+        cmd.label.toLowerCase().includes(query)
+      );
+      activeIndex = 0;
+      renderCommands();
+    });
+
+    // Close on overlay click
+    cmdOverlay.addEventListener('click', (e) => {
+      if (e.target === cmdOverlay) closeCommandPalette();
+    });
+
+    renderCommands();
   }
 });
