@@ -717,6 +717,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { label: 'Certifications', key: 'C', action: () => scrollToSection('#certifications') },
       { label: 'Contact', key: 'T', action: () => scrollToSection('#contact') },
       { label: 'Download Resume', key: 'R', action: () => window.open('assets/Bhavish_S_Resume.pdf', '_blank') },
+      { label: 'Appreciation Letter', key: 'M', action: () => window.open('assets/MIT_Mysore_Appreciation_Letter.pdf', '_blank') },
       { label: 'GitHub', key: 'G', action: () => window.open('https://github.com/Bhavish-S', '_blank') },
       { label: 'LinkedIn', key: 'L', action: () => window.open('https://www.linkedin.com/in/bhavish-s-/', '_blank') },
       { label: 'YVB&Co', key: 'Y', action: () => window.open('https://yvb-co.vercel.app/', '_blank') },
