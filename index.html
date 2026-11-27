@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bhavish S — Cybersecurity Engineer & Full-Stack Developer</title>
-  <meta name="description" content="Portfolio of Bhavish S — Google-certified Cybersecurity student, SIEM specialist, penetration tester, and CFO at YVB&Co software studio.">
+  <meta name="description" content="Portfolio of Bhavish S — Google-certified Cybersecurity student, SIEM specialist, penetration tester, and CFO, CRO & Security Lead at Vovalyx, an independent software studio.">
   <link rel="canonical" href="https://iambhavishs.vercel.app/">
   <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="%231a1d20" /><text x="50%" y="54%" font-family="monospace" font-weight="bold" font-size="70" fill="%23fff" dominant-baseline="middle" text-anchor="middle">∞</text></svg>' type="image/svg+xml">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Bhavish S — Cybersecurity Engineer & Full-Stack Developer">
-  <meta property="og:description" content="Google-certified Cybersecurity student building SIEM dashboards, penetration-testing tools, and secure enterprise systems. CFO at YVB&Co.">
+  <meta property="og:description" content="Google-certified Cybersecurity student building SIEM dashboards, penetration-testing tools, and secure enterprise systems. CFO, CRO & Security Lead at Vovalyx.">
   <meta property="og:image" content="https://iambhavishs.vercel.app/assets/images/og-image.jpg">
   <meta property="og:url" content="https://iambhavishs.vercel.app/">
   <meta property="og:site_name" content="Bhavish S Portfolio">
@@ -26,13 +26,49 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Bhavish S",
+    "url": "https://iambhavishs.vercel.app/",
+    "email": "mailto:bhavish@vovalyx.in",
+    "jobTitle": "CFO, CRO & Security Lead",
+    "worksFor": { "@type": "Organization", "name": "Vovalyx", "url": "https://www.vovalyx.in/" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Maharaja Institute of Technology, Mysore" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Mysore", "addressRegion": "Karnataka", "addressCountry": "IN" },
+    "knowsAbout": ["Cybersecurity", "SIEM", "Penetration Testing", "Network Security", "Incident Response", "Full-Stack Development"],
+    "sameAs": ["https://github.com/Bhavish-S", "https://www.linkedin.com/in/bhavish-s-/", "https://www.instagram.com/bhavish_s_/"]
+  }
+  </script>
+  <link rel="preload" href="assets/fonts/anton-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    // Apply the pre-intro state before first paint. If motion.js never loads,
+    // drop it after 3.5s so nothing stays hidden.
+    document.documentElement.classList.add('js-motion');
+    setTimeout(function () {
+      if (window.__motionReady) return;
+      var d = document.documentElement;
+      d.classList.remove('js-motion');
+      ['.hero-meta', '.hero-role', '.hero-sub', '.hero-actions', '.hero-title .word'].forEach(function (s) {
+        document.querySelectorAll(s).forEach(function (el) { el.classList.add('revealed'); });
+      });
+    }, 3500);
+  </script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
+
+  <!-- Motion libraries (deferred; site degrades gracefully without them) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 </head>
 <body>
   <!-- Skip link for accessibility -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
   <div class="custom-cursor" aria-hidden="true"></div>
   <div class="pointer-spotlight" aria-hidden="true"></div>
 
@@ -75,26 +111,45 @@
     <!-- HERO -->
     <section id="hero" class="hero">
       <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-grid-hot" aria-hidden="true"></div>
       <div class="hero-ambient" aria-hidden="true"></div>
       <div class="hero-ambient-2" aria-hidden="true"></div>
       <canvas id="hero-particles" aria-hidden="true"></canvas>
+      <div class="hero-shapes" aria-hidden="true">
+        <div class="shape sq"></div>
+        <div class="shape ci"></div>
+        <div class="shape pl"></div>
+        <div class="shape ring"></div>
+        <div class="shape bar"></div>
+        <div class="shape tri"></div>
+      </div>
+      <a href="#contact" class="hero-badge" aria-label="Available for work — get in touch">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs><path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+          <text><textPath href="#badge-circle" textLength="234" lengthAdjust="spacing">AVAILABLE FOR WORK • LET'S TALK •</textPath></text>
+        </svg>
+        <span class="hero-badge-core" aria-hidden="true">↗</span>
+      </a>
+      <a href="#about" class="scroll-cue" aria-label="Scroll to about section"><span class="scroll-cue-line"></span>Scroll</a>
       <div class="marquee brutal-border-y bg-yellow">
         <div class="marquee-content font-display">
-          CYBERSECURITY STUDENT • ETHICAL HACKING • SIEM • SOC • FULL STACK ENGINEER • YVB&CO CFO • CYBERSECURITY STUDENT • ETHICAL HACKING • SIEM • SOC • FULL STACK ENGINEER • YVB&CO CFO • 
+          CYBERSECURITY STUDENT • ETHICAL HACKING • SIEM • SOC • FULL STACK ENGINEER • VOVALYX SECURITY LEAD • CYBERSECURITY STUDENT • ETHICAL HACKING • SIEM • SOC • FULL STACK ENGINEER • VOVALYX SECURITY LEAD • 
         </div>
       </div>
       <div class="grid-container main-grid mt-12">
         <div class="hero-meta reveal">
           <span class="brutal-chip bg-blue text-white shadow-none">[ STATUS: AVAILABLE ]</span>
           <span class="brutal-chip bg-red text-white shadow-none mt-2">[ LOCATION: MYSORE, INDIA ]</span>
+          <span class="brutal-chip bg-yellow text-black shadow-none mt-2">[ SECURITY LEAD @ VOVALYX ]</span>
         </div>
 
         <div class="hero-content col-span-2 reveal">
           <h1 class="hero-title font-display"><span class="word">BHAVISH</span>&nbsp;<span class="word">S</span></h1>
-          <p class="hero-sub font-mono font-bold">Google-certified Cybersecurity student building SIEM dashboards, penetration-testing tools, and secure systems — while leading finance, revenue strategy, and client growth at my own software studio, YVB&Co.</p>
+          <p class="hero-role">I build <span class="role-window" data-words="SIEM DASHBOARDS|PENTEST TOOLKITS|ERP SYSTEMS|SECURE SAAS|NOC MONITORS"><span class="role-word">SIEM DASHBOARDS</span></span><span class="role-caret" aria-hidden="true"></span></p>
+          <p class="hero-sub font-mono font-bold">Google-certified Cybersecurity student building SIEM dashboards, penetration-testing tools, and secure systems — while leading finance, revenue strategy, and client growth as CFO, CRO &amp; Security Lead at Vovalyx, my software studio.</p>
           
           <div class="hero-actions mt-6">
-            <button class="brutal-btn bg-red text-white hover-push font-display text-2xl magnetic-btn" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">VIEW PROJECTS</button>
+            <button class="brutal-btn bg-red text-white hover-push font-display text-2xl magnetic-btn" onclick="window.portfolioScrollTo ? portfolioScrollTo('#projects') : document.getElementById('projects').scrollIntoView({behavior:'smooth'})">VIEW PROJECTS</button>
             <a href="assets/Bhavish_S_Resume.pdf" class="brutal-btn bg-white text-black hover-push font-display text-2xl ml-4 magnetic-btn" target="_blank" rel="noopener noreferrer">DOWNLOAD RESUME <span class="arrow">↗</span></a>
           </div>
         </div>
@@ -116,14 +171,28 @@
           <div class="about-content col-span-2 brutal-card bg-white p-8 reveal">
             <h2 class="font-display text-6xl mb-6 uppercase">ABOUT ME</h2>
             <p class="mb-4 font-bold text-lg prose-cap">I'm a Google-certified Cybersecurity student pursuing my Bachelor of Engineering in Computer Science & Engineering at Maharaja Institute of Technology, Mysore. I have hands-on experience in Security Information and Event Management (SIEM), penetration testing, and network security, alongside strong software-engineering and algorithmic problem-solving skills.</p>
-            <p class="font-bold text-lg prose-cap">I've built and deployed a SIEM dashboard, an automated penetration-testing toolkit, and a satellite-imagery-driven road-network resilience platform for ISRO's Bharatiya Antariksh Hackathon (BAH) 2026. I've also contributed institutionally-adopted software at my college, earning an official Appreciation Letter — and I currently lead finance, revenue strategy, and client growth at YVB&Co, an independent software studio I help run with a six-person team.</p>
+            <p class="font-bold text-lg prose-cap">I've built and deployed a SIEM dashboard, an automated penetration-testing toolkit, and a satellite-imagery-driven road-network resilience platform for ISRO's Bharatiya Antariksh Hackathon (BAH) 2026. I've also contributed institutionally-adopted software at my college, earning an official Appreciation Letter — and I currently serve as CFO, CRO &amp; Security Lead at Vovalyx, an independent software studio I help run with a six-person team — leading finance, revenue strategy and client growth while hardening everything we ship.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AT A GLANCE -->
+    <section class="glance mt-16" aria-label="At a glance">
+      <div class="grid-container">
+        <div class="glance-grid">
+          <div class="glance-item reveal"><span class="glance-num font-display">09</span><span class="glance-label">Google cybersecurity courses completed</span></div>
+          <div class="glance-item reveal"><span class="glance-num font-display">06+</span><span class="glance-label">Products shipped to production</span></div>
+          <div class="glance-item reveal"><span class="glance-num font-display">03</span><span class="glance-label">Institutional systems in daily use at MIT Mysore</span></div>
+          <div class="glance-item reveal"><span class="glance-num font-display">03</span><span class="glance-label">Security tools built: SIEM, PenTest, NOC</span></div>
         </div>
       </div>
     </section>
 
     <!-- SKILLS -->
     <section id="skills" class="skills mt-16 pt-16 pb-16 bg-blue brutal-border-y">
+      <div class="section-bg bg-dots" aria-hidden="true"></div>
+      <div class="bg-word" data-dir="left" aria-hidden="true">CAPABILITIES • CAPABILITIES</div>
       <div class="grid-container">
         <div class="section-meta mb-8 reveal-blur">
           <span class="brutal-chip bg-red text-white">[ SECTION: 02 ] CAPABILITIES</span>
@@ -140,7 +209,7 @@
           <div class="skill-group brutal-card bg-white p-6 reveal">
             <h3 class="font-mono font-bold border-b-3 border-black pb-2 mb-4 inline-block uppercase">Cybersecurity</h3>
             <div class="flex gap-2 flex-wrap mt-2">
-              <span class="brutal-tag">SIEM & Log Correlation</span><span class="brutal-tag">Penetration Testing</span><span class="brutal-tag">Vulnerability Assessment</span><span class="brutal-tag">Incident Response</span><span class="brutal-tag">Network Security</span><span class="brutal-tag">Nmap</span>
+              <span class="brutal-tag">SIEM & Log Correlation</span><span class="brutal-tag">Penetration Testing</span><span class="brutal-tag">Vulnerability Assessment</span><span class="brutal-tag">Incident Response</span><span class="brutal-tag">Network Security</span><span class="brutal-tag">Log Analysis</span><span class="brutal-tag">Threat Detection</span><span class="brutal-tag">SOC Workflows</span><span class="brutal-tag">Network Monitoring</span><span class="brutal-tag">Linux</span><span class="brutal-tag">Nmap</span>
             </div>
           </div>
           <div class="skill-group brutal-card bg-white p-6 reveal">
@@ -158,7 +227,7 @@
           <div class="skill-group brutal-card bg-white p-6 col-span-2 reveal">
             <h3 class="font-mono font-bold border-b-3 border-black pb-2 mb-4 inline-block uppercase">Other</h3>
             <div class="flex gap-2 flex-wrap mt-2">
-              <span class="brutal-tag">Data Structures & Algorithms</span><span class="brutal-tag">Dynamic Programming</span><span class="brutal-tag">Graph Algorithms</span><span class="brutal-tag">Geospatial & Satellite Image Analysis</span><span class="brutal-tag">RBAC Systems</span><span class="brutal-tag">Payment Integration</span>
+              <span class="brutal-tag">Data Structures & Algorithms</span><span class="brutal-tag">Dynamic Programming</span><span class="brutal-tag">Graph Algorithms</span><span class="brutal-tag">Geospatial & Satellite Image Analysis</span><span class="brutal-tag">RBAC Systems</span><span class="brutal-tag">Payment Integration</span><span class="brutal-tag">TryHackMe</span><span class="brutal-tag">Hack The Box</span><span class="brutal-tag">GeeksforGeeks</span>
             </div>
           </div>
         </div>
@@ -203,17 +272,27 @@
             <div class="brutal-card bg-white p-6 mb-6 timeline-node reveal">
               <div class="card-header mb-4">
                 <span class="brutal-badge bg-red text-white mb-2 inline-block">Current</span>
-                <h3 class="font-display text-3xl uppercase">CFO & CRO — YVB&CO</h3>
+                <h3 class="font-display text-3xl uppercase">CFO, CRO &amp; Security Lead — Vovalyx</h3>
               </div>
-              <p class="font-bold mb-4 prose-cap">Independent software studio (6-person team) building custom software, ERP systems, and digital products. Leading finance, revenue strategy, and client growth from first conversation to shipped product.</p>
-              <a href="https://yvb-co.vercel.app" target="_blank" rel="noopener noreferrer" class="brutal-link bg-yellow font-bold uppercase p-2 border-3 border-black inline-block hover-push">yvb-co.vercel.app <span class="project-arrow">↗</span></a>
+              <p class="font-bold mb-4 prose-cap">Independent software studio (6-person team) building custom software, ERP systems, and digital products.</p>
+              <ul class="brutal-list mb-4">
+                <li>Lead finance and revenue strategy, and take clients from first conversation to shipped product.</li>
+                <li>Own security for what the studio ships — RBAC, audit logging and hardening across the product line.</li>
+                <li>Shipped products include UniConv, NoDue Portal, AcadOps and MITM PlacePro.</li>
+              </ul>
+              <a href="https://www.vovalyx.in/" target="_blank" rel="noopener noreferrer" class="brutal-link bg-yellow font-bold uppercase p-2 border-3 border-black inline-block hover-push">vovalyx.in <span class="project-arrow">↗</span></a>
             </div>
             <div class="brutal-card bg-white p-6 timeline-node reveal">
               <div class="card-header mb-4">
                 <span class="brutal-badge bg-white text-black border-3 border-black mb-2 inline-block">2025–Present</span>
                 <h3 class="font-display text-3xl uppercase">CYBERSECURITY LABS</h3>
               </div>
-              <p class="font-bold prose-cap">TryHackMe & Hack The Box labs covering network security, web exploitation, privilege escalation, reconnaissance, incident response.</p>
+              <ul class="brutal-list">
+                <li>Practical labs on TryHackMe and Hack The Box: network security, web exploitation, privilege escalation, reconnaissance and incident response.</li>
+                <li>Built Python tools that automate log analysis, network monitoring and penetration-testing tasks.</li>
+                <li>Linux administration, networking and scripting for both offensive and defensive work.</li>
+                <li>Regular Data Structures &amp; Algorithms practice on GeeksforGeeks.</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -222,14 +301,24 @@
 
     <!-- COMPANY -->
     <section id="company" class="company mt-16 pt-16 pb-16 bg-red brutal-border-y text-white">
+      <div class="bg-word" data-dir="right" aria-hidden="true">ENGINEER YOUR VISION • VOVALYX</div>
       <div class="grid-container">
+        <div class="section-meta mb-8 reveal-blur">
+          <span class="brutal-chip bg-white text-black">[ SECTION: 04 ] STUDIO</span>
+        </div>
         <div class="grid-2x2 gap-8">
           <div class="company-main reveal-left">
-            <span class="brutal-chip bg-white text-black mb-4 inline-block shadow-none">[ PARTNER STUDIO ]</span>
-            <h2 class="font-display text-8xl uppercase mb-2">YVB&CO</h2>
+            <h2 class="font-display text-8xl uppercase mb-2">VOVALYX</h2>
             <p class="company-tagline font-display text-3xl bg-black text-yellow inline-block p-2 border-3 border-white mb-6 uppercase">ENGINEER YOUR VISION.</p>
-            <p class="font-bold text-lg mb-6 prose-cap">YVB&Co is an independent technology studio based in India, operating globally. We're a team of six engineers and designers building websites, apps, ERP systems, and tools around the way businesses actually work — not the other way around. I serve as <strong>CFO and CRO</strong>, leading the company's finances and revenue growth.</p>
-            <a href="https://yvb-co.vercel.app/" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-yellow text-black font-display text-2xl hover-push magnetic-btn">VISIT YVB&CO <span class="project-arrow">↗</span></a>
+            <p class="font-bold text-lg mb-4 prose-cap">Vovalyx is an independent technology studio based in India, building everywhere. We're a team of six building custom software, products and systems around the way a business actually works — not the other way around.</p>
+            <div class="role-callout mb-6">
+              <span class="brutal-badge bg-yellow text-black mb-2 inline-block">My role</span>
+              <p class="font-bold prose-cap"><strong>CFO, CRO &amp; Security Lead.</strong> I run finance and revenue strategy, take clients from first conversation to shipped product, and bridge code and security — building features while thinking several steps ahead about how systems get protected, hardened and kept resilient.</p>
+            </div>
+            <div class="flex gap-4 flex-wrap">
+              <a href="https://www.vovalyx.in/" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-yellow text-black font-display text-2xl hover-push magnetic-btn">VISIT VOVALYX.IN <span class="project-arrow">↗</span></a>
+              <a href="https://www.vovalyx.in/contact.html" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-white text-black font-display text-2xl hover-push">START A PROJECT <span class="project-arrow">↗</span></a>
+            </div>
           </div>
 
           <div class="company-stats grid-2x2 gap-4">
@@ -239,18 +328,34 @@
             </div>
             <div class="brutal-card bg-white text-black p-6 flex flex-col justify-center items-center text-center reveal">
               <span class="font-display text-6xl block">06+</span>
-              <span class="font-mono font-bold uppercase text-sm block mt-2">Engineers & Designers</span>
+              <span class="font-mono font-bold uppercase text-sm block mt-2">Engineers &amp; Designers</span>
             </div>
             <div class="brutal-card bg-white text-black p-6 flex flex-col justify-center items-center text-center reveal">
               <span class="font-display text-6xl block">100%</span>
-              <span class="font-mono font-bold uppercase text-sm block mt-2">Independent & Self-Funded</span>
+              <span class="font-mono font-bold uppercase text-sm block mt-2">Independent &amp; Self-Funded</span>
             </div>
             <div class="brutal-card bg-white text-black p-6 flex flex-col justify-center items-center text-center reveal">
-              <span class="font-display text-6xl block">IN</span>
-              <span class="font-mono font-bold uppercase text-sm block mt-2">Based in India</span>
+              <span class="font-display text-6xl block">24H</span>
+              <span class="font-mono font-bold uppercase text-sm block mt-2">Typical Reply on New Enquiries</span>
             </div>
           </div>
         </div>
+
+        <h3 class="font-display text-4xl uppercase mt-12 mb-6 reveal">What we build</h3>
+        <div class="studio-services">
+          <div class="brutal-card bg-white text-black p-6 reveal"><span class="svc-num">01</span><h4 class="font-display text-2xl uppercase mb-2">Digital products &amp; web apps</h4><p class="font-bold text-sm">Dashboards, portals, internal tools and public platforms — purpose-built around the people who use them.</p></div>
+          <div class="brutal-card bg-white text-black p-6 reveal"><span class="svc-num">02</span><h4 class="font-display text-2xl uppercase mb-2">ERP &amp; business systems</h4><p class="font-bold text-sm">One source of truth for student management, inventory, finance or HR, with role-aware access built in from day one.</p></div>
+          <div class="brutal-card bg-white text-black p-6 reveal"><span class="svc-num">03</span><h4 class="font-display text-2xl uppercase mb-2">Mobile &amp; customer apps</h4><p class="font-bold text-sm">Offline-first apps for iOS and Android, designed for where, when and why someone opens them.</p></div>
+          <div class="brutal-card bg-white text-black p-6 reveal"><span class="svc-num">04</span><h4 class="font-display text-2xl uppercase mb-2">Automation &amp; hardware</h4><p class="font-bold text-sm">Sensor-driven monitoring and automated workflows that remove repetitive manual work.</p></div>
+        </div>
+
+        <h3 class="font-display text-4xl uppercase mt-12 mb-6 reveal">How we work</h3>
+        <ol class="studio-process">
+          <li class="reveal"><span class="step">01</span><div><h4 class="font-display text-2xl uppercase">Understand &amp; scope</h4><p class="font-bold text-sm">Stakeholder interviews, workflow friction analysis and a clear MVP definition.</p></div></li>
+          <li class="reveal"><span class="step">02</span><div><h4 class="font-display text-2xl uppercase">Design &amp; architect</h4><p class="font-bold text-sm">UX prototypes, database schema and API design before a line of code.</p></div></li>
+          <li class="reveal"><span class="step">03</span><div><h4 class="font-display text-2xl uppercase">Build &amp; iterate</h4><p class="font-bold text-sm">Bi-weekly sprint demos, CI/CD and testing — the product takes shape in the open.</p></div></li>
+          <li class="reveal"><span class="step">04</span><div><h4 class="font-display text-2xl uppercase">Deploy &amp; support</h4><p class="font-bold text-sm">Production launch, monitoring and ongoing improvements as the work evolves.</p></div></li>
+        </ol>
       </div>
     </section>
 
@@ -321,7 +426,7 @@
                 <span class="brutal-tag text-xs bg-white">PostgreSQL</span>
                 <span class="brutal-tag text-xs bg-white">RBAC</span>
               </div>
-              <h3 class="font-display text-2xl uppercase mb-2">ERP Client</h3>
+              <h3 class="font-display text-2xl uppercase mb-2">AcadOps</h3>
               <p class="font-bold text-sm mb-2">Academic Ops Platform — a governance-first, multi-tenant academic operations system.</p>
               <button class="project-expand-btn" onclick="this.closest('.project-card').classList.toggle('expanded')">[ VIEW DETAILS ↓ ]</button>
               <div class="project-details">
@@ -408,6 +513,28 @@
               <a href="https://petcommunity-puce.vercel.app/" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-black text-white w-full text-center text-lg mt-4">VIEW LIVE <span class="project-arrow">↗</span></a>
             </div>
           </article>
+
+          <!-- Project 7: Hall Ticket Generation -->
+          <article class="brutal-card bg-white project-card reveal">
+            <div class="p-6">
+              <div class="flex gap-2 flex-wrap mb-4">
+                <span class="brutal-tag text-xs">EdTech/Institutional</span>
+                <span class="brutal-tag text-xs bg-white">Web App</span>
+                <span class="brutal-tag text-xs bg-white">Automation</span>
+              </div>
+              <h3 class="font-display text-2xl uppercase mb-2">Hall Ticket Generator</h3>
+              <p class="font-bold text-sm mb-2">Automated hall ticket generation, integrated with institutional records.</p>
+              <button class="project-expand-btn" onclick="this.closest('.project-card').classList.toggle('expanded')">[ VIEW DETAILS ↓ ]</button>
+              <div class="project-details">
+                <div class="mt-4 p-4 bg-yellow border-3 border-black">
+                  <p class="font-bold text-sm mb-2"><strong>Problem:</strong> Hall tickets were prepared by hand before every exam cycle — slow and error-prone.</p>
+                  <p class="font-bold text-sm mb-2"><strong>Approach:</strong> Generates hall tickets automatically from the institution's student records.</p>
+                  <p class="font-bold text-sm"><strong>Impact:</strong> Eliminated manual preparation, improved accuracy, and is deployed for academic examinations at MIT Mysore.</p>
+                </div>
+              </div>
+              <span class="brutal-btn bg-white text-black w-full text-center text-lg mt-4 is-static">DEPLOYED AT MIT MYSORE</span>
+            </div>
+          </article>
         </div>
         
         <div class="text-center mt-12">
@@ -416,11 +543,91 @@
       </div>
     </section>
 
-    <!-- CERTIFICATIONS -->
-    <section id="certifications" class="certs mt-16 pt-16 pb-16 bg-yellow brutal-border-y">
+    <!-- SECURITY LAB -->
+    <section id="security-lab" class="security-lab mt-16 pt-16 pb-16 bg-black text-white brutal-border-y">
+      <div class="section-bg lab-matrix" aria-hidden="true"></div>
       <div class="grid-container">
         <div class="section-meta mb-8 reveal-blur">
-          <span class="brutal-chip bg-black text-white">[ SECTION: 06 ] VALIDATION</span>
+          <span class="brutal-chip bg-red text-white">[ SECTION: 06 ] SECURITY LAB</span>
+        </div>
+        <h2 class="font-display text-7xl uppercase mb-4 text-white reveal">SECURITY LAB</h2>
+        <p class="font-mono font-bold prose-cap mb-12 lab-intro reveal">Tools I've built to watch, probe and defend systems — the offensive and defensive side of the work.</p>
+
+        <div class="lab-grid">
+          <article class="terminal-card reveal">
+            <div class="terminal-bar"><span></span><span></span><span></span><code>~/siem-dashboard</code></div>
+            <div class="terminal-body">
+              <p class="term-cmd">$ ./siem --correlate --alert</p>
+              <h3 class="font-display text-3xl uppercase">SIEM Dashboard</h3>
+              <div class="flex gap-2 flex-wrap my-3"><span class="lab-tag">Python</span><span class="lab-tag">Log Analysis</span><span class="lab-tag">SIEM</span></div>
+              <ul class="lab-list">
+                <li>Collects, correlates and visualises security logs in one dashboard.</li>
+                <li>Real-time event monitoring and alerting for suspicious activity.</li>
+                <li>Simulates SOC workflows with log correlation and anomaly detection.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="terminal-card reveal">
+            <div class="terminal-bar"><span></span><span></span><span></span><code>~/pentest-toolkit</code></div>
+            <div class="terminal-body">
+              <p class="term-cmd">$ ./pentest --recon --enum --report</p>
+              <h3 class="font-display text-3xl uppercase">PenTest Toolkit</h3>
+              <div class="flex gap-2 flex-wrap my-3"><span class="lab-tag">Python</span><span class="lab-tag">Nmap</span><span class="lab-tag">Automation</span></div>
+              <ul class="lab-list">
+                <li>Automated reconnaissance, service enumeration and vulnerability assessment.</li>
+                <li>Scripted network scanning and reporting with Python and Nmap.</li>
+                <li>Simplifies ethical-hacking workflows in controlled environments.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="terminal-card reveal">
+            <div class="terminal-bar"><span></span><span></span><span></span><code>~/monitor_situation</code></div>
+            <div class="terminal-body">
+              <p class="term-cmd">$ go run ./noc --watch</p>
+              <h3 class="font-display text-3xl uppercase">Monitor_Situation — NOC</h3>
+              <div class="flex gap-2 flex-wrap my-3"><span class="lab-tag">Go</span><span class="lab-tag">Network Monitoring</span></div>
+              <ul class="lab-list">
+                <li>Real-time infrastructure and network monitoring platform.</li>
+                <li>Service health monitoring with automated alert generation.</li>
+                <li>Continuous monitoring for better infrastructure visibility.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="terminal-card reveal">
+            <div class="terminal-bar"><span></span><span></span><span></span><code>~/route_resilience</code></div>
+            <div class="terminal-body">
+              <p class="term-cmd">$ ./resilience --imagery satellite</p>
+              <h3 class="font-display text-3xl uppercase">Route Resilience</h3>
+              <div class="flex gap-2 flex-wrap my-3"><span class="lab-tag">ISRO BAH 2026</span><span class="lab-tag">Geospatial</span><span class="lab-tag">Satellite Imagery</span></div>
+              <ul class="lab-list">
+                <li>Satellite-imagery-driven road-network resilience platform.</li>
+                <li>Built for ISRO's Bharatiya Antariksh Hackathon (BAH) 2026.</li>
+              </ul>
+              <a href="https://github.com/Bhavish-S/Route_Resilience" target="_blank" rel="noopener noreferrer" class="lab-link">VIEW REPO <span class="project-arrow">↗</span></a>
+            </div>
+          </article>
+        </div>
+        <div class="text-center mt-12 reveal">
+          <a href="https://github.com/Bhavish-S" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-yellow text-black font-display text-2xl hover-push magnetic-btn">MORE ON GITHUB <span class="project-arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAPE -->
+    <div class="tape-wrap" aria-hidden="true">
+      <div class="tape t2"><div class="tape-track"><span>VERIFIED</span><span class="star">✦</span><span>CERTIFIED</span><span class="star">✦</span><span>BATTLE-TESTED</span><span class="star">✦</span><span>VERIFIED</span><span class="star">✦</span><span>CERTIFIED</span><span class="star">✦</span><span>BATTLE-TESTED</span><span class="star">✦</span><span>VERIFIED</span><span class="star">✦</span><span>CERTIFIED</span><span class="star">✦</span><span>BATTLE-TESTED</span><span class="star">✦</span><span>VERIFIED</span><span class="star">✦</span><span>CERTIFIED</span><span class="star">✦</span><span>BATTLE-TESTED</span><span class="star">✦</span></div></div>
+      <div class="tape t1"><div class="tape-track"><span>SECURE</span><span class="star">✦</span><span>SCALABLE</span><span class="star">✦</span><span>SHIPPED</span><span class="star">✦</span><span>SECURE</span><span class="star">✦</span><span>SCALABLE</span><span class="star">✦</span><span>SHIPPED</span><span class="star">✦</span><span>SECURE</span><span class="star">✦</span><span>SCALABLE</span><span class="star">✦</span><span>SHIPPED</span><span class="star">✦</span><span>SECURE</span><span class="star">✦</span><span>SCALABLE</span><span class="star">✦</span><span>SHIPPED</span><span class="star">✦</span></div></div>
+    </div>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="certs mt-16 pt-16 pb-16 bg-yellow brutal-border-y">
+      <div class="section-bg bg-stripes" aria-hidden="true"></div>
+      <div class="grid-container">
+        <div class="section-meta mb-8 reveal-blur">
+          <span class="brutal-chip bg-black text-white">[ SECTION: 07 ] VALIDATION</span>
         </div>
         <h2 class="font-display text-6xl mb-8 uppercase text-black reveal">CERTIFICATIONS</h2>
 
@@ -487,7 +694,7 @@
     <section id="achievements" class="achievements mt-16">
       <div class="grid-container">
         <div class="section-meta mb-8 reveal-blur">
-          <span class="brutal-chip bg-blue text-white">[ SECTION: 07 ] MILESTONES</span>
+          <span class="brutal-chip bg-blue text-white">[ SECTION: 08 ] MILESTONES</span>
         </div>
         <h2 class="font-display text-6xl mb-8 uppercase text-black reveal">ACHIEVEMENTS</h2>
         <div class="grid-2x2 gap-6">
@@ -523,9 +730,18 @@
       </div>
     </section>
 
+    <!-- TAPE -->
+    <div class="tape-wrap" aria-hidden="true">
+      <div class="tape t2"><div class="tape-track"><span>OPEN TO COLLABS</span><span class="star">✦</span><span>INTERNSHIPS</span><span class="star">✦</span><span>FREELANCE</span><span class="star">✦</span><span>OPEN TO COLLABS</span><span class="star">✦</span><span>INTERNSHIPS</span><span class="star">✦</span><span>FREELANCE</span><span class="star">✦</span><span>OPEN TO COLLABS</span><span class="star">✦</span><span>INTERNSHIPS</span><span class="star">✦</span><span>FREELANCE</span><span class="star">✦</span><span>OPEN TO COLLABS</span><span class="star">✦</span><span>INTERNSHIPS</span><span class="star">✦</span><span>FREELANCE</span><span class="star">✦</span></div></div>
+      <div class="tape t1"><div class="tape-track"><span>LET'S BUILD SOMETHING STRUCTURAL</span><span class="star">✦</span><span>LET'S BUILD SOMETHING STRUCTURAL</span><span class="star">✦</span><span>LET'S BUILD SOMETHING STRUCTURAL</span><span class="star">✦</span><span>LET'S BUILD SOMETHING STRUCTURAL</span><span class="star">✦</span></div></div>
+    </div>
+
     <!-- CONTACT -->
-    <section id="contact" class="contact mt-16 pt-16 brutal-border-t">
+    <section id="contact" class="contact pt-16 brutal-border-t">
       <div class="contact-bg-depth" aria-hidden="true"></div>
+      <div class="blob b1" aria-hidden="true"></div>
+      <div class="blob b2" aria-hidden="true"></div>
+      <div class="blob b3" aria-hidden="true"></div>
       <div class="grid-container">
         <div class="grid-2x2 gap-12">
           <div class="contact-text reveal-left">
@@ -534,7 +750,15 @@
             <div class="contact-info">
               <div class="mb-8">
                 <span class="brutal-badge bg-white text-black mb-2 inline-block">Email</span>
-                <a href="mailto:x.bhavish.s@gmail.com" class="font-display text-4xl block hover-text-red">x.bhavish.s@gmail.com</a>
+                <a href="mailto:bhavish@vovalyx.in" class="font-display text-4xl block hover-text-red">bhavish@vovalyx.in</a>
+              </div>
+              <div class="mb-8">
+                <span class="brutal-badge bg-white text-black mb-2 inline-block">Studio projects</span>
+                <p class="font-bold prose-cap">Need a team, not just me? Send a brief to <a href="https://www.vovalyx.in/contact.html" target="_blank" rel="noopener noreferrer" class="inline-link">Vovalyx <span class="project-arrow">↗</span></a></p>
+              </div>
+              <div class="mb-8">
+                <span class="brutal-badge bg-white text-black mb-2 inline-block">Based in</span>
+                <p class="font-bold">Mysore, Karnataka, India · IST (UTC+5:30)</p>
               </div>
               <div>
                 <span class="brutal-badge bg-white text-black mb-2 inline-block">Socials</span>
@@ -578,15 +802,46 @@
   </main>
 
   <footer class="bg-black text-white brutal-border-t p-8 mt-16">
-    <div class="grid-container flex justify-between items-center">
-      <span class="font-mono font-bold">© 2026 BHAVISH S. BUILT WITH RAW PRECISION.</span>
+    <div class="grid-container footer-grid">
+      <div>
+        <p class="footer-head">Bhavish S</p>
+        <p class="font-mono text-sm footer-dim">Cybersecurity engineer &amp; full-stack developer. CFO, CRO &amp; Security Lead at Vovalyx.</p>
+      </div>
+      <div>
+        <p class="footer-head">Navigate</p>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#security-lab">Security Lab</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Connect</p>
+        <ul class="footer-links">
+          <li><a href="mailto:bhavish@vovalyx.in">bhavish@vovalyx.in</a></li>
+          <li><a href="https://www.linkedin.com/in/bhavish-s-/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+          <li><a href="https://github.com/Bhavish-S" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          <li><a href="https://www.instagram.com/bhavish_s_/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Studio</p>
+        <ul class="footer-links">
+          <li><a href="https://www.vovalyx.in/" target="_blank" rel="noopener noreferrer">vovalyx.in ↗</a></li>
+          <li><a href="https://www.vovalyx.in/contact.html" target="_blank" rel="noopener noreferrer">Start a project ↗</a></li>
+          <li><a href="assets/Bhavish_S_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF) ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-container footer-bottom">
+      <span class="font-mono font-bold text-sm">© 2026 BHAVISH S. BUILT WITH RAW PRECISION.</span>
       <div class="flex gap-4 items-center">
-        <span class="font-mono text-xs" style="opacity:0.5;">⌘K to navigate</span>
+        <span class="font-mono text-xs footer-dim">⌘K to navigate</span>
         <a href="#hero" class="font-display text-2xl hover-text-yellow">TOP <span class="project-arrow">↗</span></a>
       </div>
     </div>
+    <div class="footer-mega" aria-hidden="true">BHAVISH S</div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
+  <script src="motion.js" defer></script>
 </body>
 </html>

@@ -434,54 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ========================================================================
-  // CINEMATIC HERO — Word-by-word reveal (replaces typewriter)
-  // ========================================================================
-  if (!prefersReducedMotion) {
-    // Hero title word reveal
-    const heroTitle = document.querySelector('.hero-title');
-    if (heroTitle) {
-      const words = heroTitle.querySelectorAll('.word');
-      words.forEach((word, i) => {
-        setTimeout(() => {
-          word.classList.add('revealed');
-        }, 300 + i * 200); // stagger 200ms per word
-      });
-    }
-
-    // Hero subtitle reveal
-    const heroSub = document.querySelector('.hero-sub');
-    if (heroSub) {
-      setTimeout(() => {
-        heroSub.classList.add('revealed');
-      }, 900);
-    }
-
-    // Hero actions reveal
-    const heroActions = document.querySelector('.hero-actions');
-    if (heroActions) {
-      setTimeout(() => {
-        heroActions.classList.add('revealed');
-      }, 1400);
-    }
-
-    // Hero meta reveal
-    const heroMeta = document.querySelector('.hero-meta');
-    if (heroMeta) {
-      setTimeout(() => {
-        heroMeta.classList.add('revealed');
-      }, 600);
-    }
-  } else {
-    // Show everything immediately for reduced motion
-    document.querySelectorAll('.hero-title .word').forEach(w => w.classList.add('revealed'));
-    const heroSub = document.querySelector('.hero-sub');
-    if (heroSub) heroSub.classList.add('revealed');
-    const heroActions = document.querySelector('.hero-actions');
-    if (heroActions) heroActions.classList.add('revealed');
-    const heroMeta = document.querySelector('.hero-meta');
-    if (heroMeta) heroMeta.classList.add('revealed');
-  }
+  // Hero intro now lives in motion.js (runs after the preloader).
 
   // ========================================================================
   // PROJECT CARD 3D TILT — Subtle perspective on hover (desktop only)
@@ -602,8 +555,16 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
 
-        requestAnimationFrame(drawParticles);
+        if (heroVisible) requestAnimationFrame(drawParticles);
+        else particlesRunning = false;
       }
+
+      // Pause the particle loop while the hero is off-screen
+      let heroVisible = true, particlesRunning = true;
+      new IntersectionObserver(([entry]) => {
+        heroVisible = entry.isIntersecting;
+        if (heroVisible && !particlesRunning) { particlesRunning = true; requestAnimationFrame(drawParticles); }
+      }).observe(document.getElementById('hero'));
 
       const heroEl = document.getElementById('hero');
       heroEl.addEventListener('mousemove', (e) => {
@@ -720,13 +681,17 @@ document.addEventListener('DOMContentLoaded', () => {
       { label: 'Appreciation Letter', key: 'M', action: () => window.open('assets/MIT_Mysore_Appreciation_Letter.pdf', '_blank') },
       { label: 'GitHub', key: 'G', action: () => window.open('https://github.com/Bhavish-S', '_blank') },
       { label: 'LinkedIn', key: 'L', action: () => window.open('https://www.linkedin.com/in/bhavish-s-/', '_blank') },
-      { label: 'YVB&Co', key: 'Y', action: () => window.open('https://yvb-co.vercel.app/', '_blank') },
+      { label: 'Vovalyx', key: 'V', action: () => window.open('https://www.vovalyx.in/', '_blank') },
+      { label: 'Email Me', key: '@', action: () => { window.location.href = 'mailto:bhavish@vovalyx.in'; } },
+      { label: 'Security Lab', key: 'X', action: () => scrollToSection('#security-lab') },
+      { label: 'Achievements', key: 'H', action: () => scrollToSection('#achievements') },
     ];
 
     let activeIndex = 0;
     let filteredCommands = [...commands];
 
     function scrollToSection(selector) {
+      if (window.portfolioScrollTo) { window.portfolioScrollTo(selector); return; }
       const el = document.querySelector(selector);
       if (el) {
         const y = el.getBoundingClientRect().top + window.scrollY - 80;
