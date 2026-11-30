@@ -672,6 +672,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (cmdOverlay && cmdInput && cmdList) {
     const commands = [
       { label: 'About', key: 'A', action: () => scrollToSection('#about') },
+      { label: 'Founder · Vovalyx', key: 'F', action: () => scrollToSection('#founder') },
+      { label: 'Clients', key: 'K', action: () => scrollToSection('#clients') },
+      { label: 'Solutions · Software We Built', key: 'S', action: () => scrollToSection('#solutions') },
+      { label: 'Journey', key: 'J', action: () => scrollToSection('#journey') },
+      { label: 'Terminal', key: '>', action: () => { scrollToSection('#terminal'); setTimeout(() => document.getElementById('shell-input')?.focus({ preventScroll: true }), 900); } },
+      { label: 'Founder Story Page', key: 'P', action: () => { window.location.href = '/vovalyx'; } },
+      { label: 'Toggle Dark Mode', key: 'D', action: () => window.setTheme && window.setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark') },
       { label: 'Skills', key: 'S', action: () => scrollToSection('#skills') },
       { label: 'Experience', key: 'E', action: () => scrollToSection('#experience') },
       { label: 'Projects', key: 'W', action: () => scrollToSection('#projects') },
@@ -691,8 +698,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let filteredCommands = [...commands];
 
     function scrollToSection(selector) {
-      if (window.portfolioScrollTo) { window.portfolioScrollTo(selector); return; }
       const el = document.querySelector(selector);
+      if (!el) { window.location.href = '/' + selector; return; } // on a sub-page: go home
+      if (window.portfolioScrollTo) { window.portfolioScrollTo(selector); return; }
       if (el) {
         const y = el.getBoundingClientRect().top + window.scrollY - 80;
         window.scrollTo({ top: y, behavior: 'smooth' });

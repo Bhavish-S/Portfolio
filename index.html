@@ -4,15 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bhavish S — Cybersecurity Engineer & Full-Stack Developer</title>
-  <meta name="description" content="Portfolio of Bhavish S — Google-certified Cybersecurity student, SIEM specialist, penetration tester, and CFO, CRO & Security Lead at Vovalyx, an independent software studio.">
+  <meta name="description" content="Portfolio of Bhavish S — Google-certified Cybersecurity student, SIEM specialist and penetration tester — co-founder and CFO, CRO & Security Lead of Vovalyx, an independent software studio.">
   <link rel="canonical" href="https://iambhavishs.vercel.app/">
   <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="%231a1d20" /><text x="50%" y="54%" font-family="monospace" font-weight="bold" font-size="70" fill="%23fff" dominant-baseline="middle" text-anchor="middle">∞</text></svg>' type="image/svg+xml">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Bhavish S — Cybersecurity Engineer & Full-Stack Developer">
-  <meta property="og:description" content="Google-certified Cybersecurity student building SIEM dashboards, penetration-testing tools, and secure enterprise systems. CFO, CRO & Security Lead at Vovalyx.">
+  <meta property="og:description" content="Google-certified Cybersecurity student building SIEM dashboards, penetration-testing tools, and secure enterprise systems. Co-founder · CFO, CRO & Security Lead at Vovalyx.">
   <meta property="og:image" content="https://iambhavishs.vercel.app/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bhavish S — Cybersecurity engineer and co-founder of Vovalyx">
   <meta property="og:url" content="https://iambhavishs.vercel.app/">
   <meta property="og:site_name" content="Bhavish S Portfolio">
 
@@ -33,7 +36,7 @@
     "name": "Bhavish S",
     "url": "https://iambhavishs.vercel.app/",
     "email": "mailto:bhavish@vovalyx.in",
-    "jobTitle": "CFO, CRO & Security Lead",
+    "jobTitle": "Co-founder; CFO, CRO & Security Lead",
     "worksFor": { "@type": "Organization", "name": "Vovalyx", "url": "https://www.vovalyx.in/" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Maharaja Institute of Technology, Mysore" },
     "address": { "@type": "PostalAddress", "addressLocality": "Mysore", "addressRegion": "Karnataka", "addressCountry": "IN" },
@@ -42,6 +45,15 @@
   }
   </script>
   <link rel="preload" href="assets/fonts/anton-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    // Theme before first paint: saved choice, else the system setting.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('bs-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <script>
     // Apply the pre-intro state before first paint. If motion.js never loads,
     // drop it after 3.5s so nothing stays hidden.
@@ -57,6 +69,9 @@
   </script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#E9C46A">
 
   <!-- Motion libraries (deferred; site degrades gracefully without them) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
@@ -93,15 +108,16 @@
   <header class="navbar brutal-border-b" id="navbar">
     <div class="navbar-header">
       <a href="#hero" class="logo brutal-box bg-yellow" aria-label="Home">∞</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode"><span class="theme-icon" aria-hidden="true"></span></button>
       <button class="mobile-menu-toggle font-display text-2xl" id="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
         ☰
       </button>
     </div>
     <nav id="navLinks" class="nav-links" aria-label="Main navigation">
       <a href="#about" class="nav-link">About</a>
-      <a href="#skills" class="nav-link">Skills</a>
-      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#founder" class="nav-link">Founder</a>
       <a href="#projects" class="nav-link">Projects</a>
+      <a href="#security-lab" class="nav-link">Lab</a>
       <a href="#certifications" class="nav-link">Certs</a>
       <a href="#contact" class="nav-link">Contact</a>
     </nav>
@@ -133,14 +149,14 @@
       <a href="#about" class="scroll-cue" aria-label="Scroll to about section"><span class="scroll-cue-line"></span>Scroll</a>
       <div class="marquee brutal-border-y bg-yellow">
         <div class="marquee-content font-display">
-          CYBERSECURITY STUDENT • ETHICAL HACKING • SIEM • SOC • FULL STACK ENGINEER • VOVALYX SECURITY LEAD • CYBERSECURITY STUDENT • ETHICAL HACKING • SIEM • SOC • FULL STACK ENGINEER • VOVALYX SECURITY LEAD • 
+          CYBERSECURITY STUDENT • ETHICAL HACKING • SIEM • SOC • FULL STACK ENGINEER • VOVALYX CO-FOUNDER • CYBERSECURITY STUDENT • ETHICAL HACKING • SIEM • SOC • FULL STACK ENGINEER • VOVALYX CO-FOUNDER • 
         </div>
       </div>
       <div class="grid-container main-grid mt-12">
         <div class="hero-meta reveal">
           <span class="brutal-chip bg-blue text-white shadow-none">[ STATUS: AVAILABLE ]</span>
           <span class="brutal-chip bg-red text-white shadow-none mt-2">[ LOCATION: MYSORE, INDIA ]</span>
-          <span class="brutal-chip bg-yellow text-black shadow-none mt-2">[ SECURITY LEAD @ VOVALYX ]</span>
+          <span class="brutal-chip bg-yellow text-black shadow-none mt-2">[ CO-FOUNDER @ VOVALYX ]</span>
         </div>
 
         <div class="hero-content col-span-2 reveal">
@@ -299,22 +315,108 @@
       </div>
     </section>
 
+    <!-- FOUNDER -->
+    <section id="founder" class="founder mt-16 pt-16 pb-16 brutal-border-y">
+      <div class="section-bg bg-founder" aria-hidden="true"></div>
+      <div class="grid-container">
+        <div class="section-meta mb-8 reveal-blur">
+          <span class="brutal-chip bg-red text-white">[ SECTION: 04 ] ENTREPRENEURSHIP</span>
+        </div>
+        <div class="founder-head">
+          <h2 class="font-display text-8xl uppercase">CO-FOUNDER</h2>
+          <p class="founder-lead font-bold text-lg prose-cap reveal">I'm one of <strong>six co-founders of <a href="https://www.vovalyx.in/" target="_blank" rel="noopener noreferrer" class="inline-link">Vovalyx</a></strong> — an independent technology studio from Mysuru building custom software, products and systems around the way institutions and businesses actually work. Everyone on the founding team codes. Our platforms run in production every day.</p>
+        </div>
+
+        <div class="pillars mt-12">
+          <div class="pillar brutal-card bg-yellow reveal">
+            <span class="pillar-tag">CFO</span>
+            <h3 class="font-display text-3xl uppercase mb-2">Finance</h3>
+            <p class="font-bold text-sm">I run the studio's finances — keeping Vovalyx independent and 100% self-funded while it grows.</p>
+          </div>
+          <div class="pillar brutal-card bg-red text-white reveal">
+            <span class="pillar-tag">CRO</span>
+            <h3 class="font-display text-3xl uppercase mb-2">Revenue</h3>
+            <p class="font-bold text-sm">I lead revenue strategy and client growth — taking clients from the first conversation to a shipped, working system.</p>
+          </div>
+          <div class="pillar brutal-card bg-blue text-white reveal">
+            <span class="pillar-tag">SEC</span>
+            <h3 class="font-display text-3xl uppercase mb-2">Security</h3>
+            <p class="font-bold text-sm">I own security for what we ship — role-based access, audit logging and hardening from the first commit.</p>
+          </div>
+        </div>
+
+        <h3 class="font-display text-4xl uppercase mt-16 mb-6 reveal">The founding team</h3>
+        <div class="founder-grid">
+          <article class="founder-card reveal">
+            <div class="founder-top"><span class="founder-mono font-display" aria-hidden="true">YN</span><span class="founder-num">01</span></div>
+            <h4 class="font-display text-2xl uppercase">Yashas N</h4>
+            <p class="founder-role">CEO & Software Developer</p>
+            <p class="founder-desc">Sets the product direction and ships alongside the team — building AI-enabled web products in TypeScript, Next.js and NestJS.</p>
+            <a href="https://github.com/yashas1519-pixel" target="_blank" rel="noopener noreferrer" class="founder-link">View GitHub <span class="project-arrow">↗</span></a>
+          </article>
+          <article class="founder-card reveal">
+            <div class="founder-top"><span class="founder-mono font-display" aria-hidden="true">VD</span><span class="founder-num">02</span></div>
+            <h4 class="font-display text-2xl uppercase">Vishesh G Devanur</h4>
+            <p class="founder-role">COO & Software Developer</p>
+            <p class="founder-desc">Runs day-to-day operations and builds institutional platforms like the No-Due Portal.</p>
+            <a href="https://visheshgdevanur.vercel.app/" target="_blank" rel="noopener noreferrer" class="founder-link">View Portfolio <span class="project-arrow">↗</span></a>
+          </article>
+          <article class="founder-card is-me reveal">
+            <div class="founder-top"><span class="founder-mono font-display" aria-hidden="true">BS</span><span class="founder-num">03</span></div>
+            <h4 class="font-display text-2xl uppercase">Bhavish S</h4>
+            <p class="founder-role">CFO, CRO & Security Lead</p>
+            <p class="founder-desc">Bridges code and security — building features while thinking several steps ahead about how systems get protected and hardened.</p>
+            <span class="founder-you">You are here ●</span>
+          </article>
+          <article class="founder-card reveal">
+            <div class="founder-top"><span class="founder-mono font-display" aria-hidden="true">VP</span><span class="founder-num">04</span></div>
+            <h4 class="font-display text-2xl uppercase">Vinod Patel</h4>
+            <p class="founder-role">CPO & QA Lead</p>
+            <p class="founder-desc">Makes sure everything actually works — mapping user flows, catching edge cases and keeping quality tight before anything ships.</p>
+            <a href="https://profile-5yeo.vercel.app/" target="_blank" rel="noopener noreferrer" class="founder-link">View Portfolio <span class="project-arrow">↗</span></a>
+          </article>
+          <article class="founder-card reveal">
+            <div class="founder-top"><span class="founder-mono font-display" aria-hidden="true">VV</span><span class="founder-num">05</span></div>
+            <h4 class="font-display text-2xl uppercase">Varshith V</h4>
+            <p class="founder-role">CTO & Full Stack Developer</p>
+            <p class="founder-desc">Comfortable across the entire stack, moving between front end and back end to ship features end to end.</p>
+            <a href="https://varshith-v.vercel.app/" target="_blank" rel="noopener noreferrer" class="founder-link">View Portfolio <span class="project-arrow">↗</span></a>
+          </article>
+          <article class="founder-card reveal">
+            <div class="founder-top"><span class="founder-mono font-display" aria-hidden="true">YB</span><span class="founder-num">06</span></div>
+            <h4 class="font-display text-2xl uppercase">Yashavanth BN</h4>
+            <p class="founder-role">CISO & QA Engineer</p>
+            <p class="founder-desc">Builds features and then rigorously tests them — seeing both how something is made and how it can break.</p>
+            <a href="https://profile-delta-taupe.vercel.app/" target="_blank" rel="noopener noreferrer" class="founder-link">View Portfolio <span class="project-arrow">↗</span></a>
+          </article>
+        </div>
+
+        <div class="hiring-strip mt-12 reveal">
+          <div>
+            <span class="hiring-dot" aria-hidden="true"></span>
+            <strong class="font-display text-3xl uppercase">Vovalyx is hiring.</strong>
+            <p class="font-bold text-sm">Engineering, design and internships — remote across India. Work directly with the founders and ship to production.</p>
+          </div>
+          <div class="flex gap-4 flex-wrap">
+            <a href="https://www.vovalyx.in/careers.html" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-black text-white font-display text-xl hover-push">SEE OPEN ROLES <span class="project-arrow">↗</span></a>
+            <a href="/vovalyx" class="brutal-btn bg-white text-black font-display text-xl hover-push">READ THE FOUNDER STORY →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- COMPANY -->
     <section id="company" class="company mt-16 pt-16 pb-16 bg-red brutal-border-y text-white">
       <div class="bg-word" data-dir="right" aria-hidden="true">ENGINEER YOUR VISION • VOVALYX</div>
       <div class="grid-container">
         <div class="section-meta mb-8 reveal-blur">
-          <span class="brutal-chip bg-white text-black">[ SECTION: 04 ] STUDIO</span>
+          <span class="brutal-chip bg-white text-black">[ SECTION: 05 ] STUDIO</span>
         </div>
         <div class="grid-2x2 gap-8">
           <div class="company-main reveal-left">
             <h2 class="font-display text-8xl uppercase mb-2">VOVALYX</h2>
             <p class="company-tagline font-display text-3xl bg-black text-yellow inline-block p-2 border-3 border-white mb-6 uppercase">ENGINEER YOUR VISION.</p>
             <p class="font-bold text-lg mb-4 prose-cap">Vovalyx is an independent technology studio based in India, building everywhere. We're a team of six building custom software, products and systems around the way a business actually works — not the other way around.</p>
-            <div class="role-callout mb-6">
-              <span class="brutal-badge bg-yellow text-black mb-2 inline-block">My role</span>
-              <p class="font-bold prose-cap"><strong>CFO, CRO &amp; Security Lead.</strong> I run finance and revenue strategy, take clients from first conversation to shipped product, and bridge code and security — building features while thinking several steps ahead about how systems get protected, hardened and kept resilient.</p>
-            </div>
             <div class="flex gap-4 flex-wrap">
               <a href="https://www.vovalyx.in/" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-yellow text-black font-display text-2xl hover-push magnetic-btn">VISIT VOVALYX.IN <span class="project-arrow">↗</span></a>
               <a href="https://www.vovalyx.in/contact.html" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-white text-black font-display text-2xl hover-push">START A PROJECT <span class="project-arrow">↗</span></a>
@@ -359,11 +461,187 @@
       </div>
     </section>
 
+    <!-- CLIENTS -->
+    <section id="clients" class="clients mt-16">
+      <div class="grid-container">
+        <div class="section-meta mb-8 reveal-blur">
+          <span class="brutal-chip bg-blue text-white">[ SECTION: 06 ] CLIENTS</span>
+        </div>
+        <h2 class="font-display text-7xl uppercase mb-12">CLIENTS &amp; IMPACT</h2>
+
+        <div class="client-grid">
+          <article class="client-spotlight brutal-card bg-white reveal-left">
+            <div class="client-head">
+              <span class="brutal-badge bg-red text-white">Client spotlight · Education</span>
+              <span class="client-live"><span aria-hidden="true">●</span> In daily use</span>
+            </div>
+            <h3 class="font-display text-4xl uppercase mt-4">Maharaja Institute of Technology Mysore</h3>
+            <p class="font-mono font-bold text-sm client-sub">Autonomous institution affiliated to VTU, Belagavi · Mysuru, Karnataka</p>
+            <ul class="client-systems">
+              <li><span>No-Due Portal</span><em>Clearance &amp; payments</em></li>
+              <li><span>AcadOps</span><em>Academic operations</em></li>
+              <li><span>College ERP</span><em>Records, attendance, exams</em></li>
+              <li><span>Hall Ticket Generator</span><em>Exam automation</em></li>
+            </ul>
+            <figure class="client-quote">
+              <blockquote>“Through your efforts, important institutional processes have become more efficient, transparent, and user-friendly.”</blockquote>
+              <figcaption><strong>Dr. Murali S.</strong> — Principal, MIT Mysore · Appreciation Letter, 25 June 2026</figcaption>
+            </figure>
+            <div class="flex gap-4 flex-wrap mt-6">
+              <button type="button" class="brutal-btn bg-yellow text-black text-lg hover-push" data-lightbox-src="assets/images/mit-appreciation-letter.webp" data-lightbox-alt="Appreciation letter from the Principal of MIT Mysore">VIEW THE LETTER ⤢</button>
+              <a href="/work/nodue" class="brutal-btn bg-white text-black text-lg hover-push">NO-DUE CASE STUDY →</a>
+              <a href="/work/acadops" class="brutal-btn bg-white text-black text-lg hover-push">ACADOPS CASE STUDY →</a>
+            </div>
+          </article>
+
+          <article class="client-confidential brutal-card reveal-right">
+            <span class="brutal-badge bg-white text-black">Under NDA</span>
+            <h3 class="font-display text-4xl uppercase mt-4">+ Confidential clients</h3>
+            <p class="font-bold text-sm mt-2">Through Vovalyx we also build for businesses and institutions whose work stays private — hotel management, ERP, billing, CRM, HRMS and more. Names and details are shared only with their permission.</p>
+            <div class="redacted" aria-hidden="true">
+              <span style="--w:78%"></span><span style="--w:54%"></span><span style="--w:66%"></span><span style="--w:40%"></span>
+            </div>
+            <p class="font-mono text-xs mt-4 redacted-note">[ CLASSIFIED · ACCESS LEVEL: CLIENT ]</p>
+            <a href="#solutions" class="brutal-btn bg-white text-black text-lg hover-push mt-6">SEE WHAT WE BUILD ↓</a>
+            <a href="https://www.vovalyx.in/contact.html" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-yellow text-black text-lg hover-push mt-4">BECOME A CLIENT <span class="project-arrow">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUTIONS -->
+    <section id="solutions" class="solutions mt-16 pt-16 pb-16 brutal-border-y">
+      <div class="section-bg bg-solutions" aria-hidden="true"></div>
+      <div class="grid-container">
+        <div class="section-meta mb-8 reveal-blur">
+          <span class="brutal-chip bg-yellow text-black">[ SECTION: 07 ] SOLUTIONS</span>
+        </div>
+        <div class="sol-head">
+          <h2 class="font-display text-7xl uppercase">SOFTWARE WE'VE BUILT</h2>
+          <div class="sol-count reveal"><span class="glance-num font-display">16</span><span class="glance-label">Types of business software<br>delivered with Vovalyx</span></div>
+        </div>
+        <p class="font-bold text-lg prose-cap mb-8 reveal">Beyond the products above, the Vovalyx team has designed and shipped software across almost every kind of business system — built around how each client actually works. Client names stay confidential.</p>
+
+        <div class="sol-filters reveal" role="group" aria-label="Filter by category">
+          <button type="button" class="sol-filter is-active" data-filter="all" aria-pressed="true">All <span>16</span></button>
+          <button type="button" class="sol-filter" data-filter="ops" aria-pressed="false">Operations <span>4</span></button>
+          <button type="button" class="sol-filter" data-filter="people" aria-pressed="false">People &amp; services <span>4</span></button>
+          <button type="button" class="sol-filter" data-filter="commerce" aria-pressed="false">Commerce <span>4</span></button>
+          <button type="button" class="sol-filter" data-filter="other" aria-pressed="false">Apps &amp; automation <span>4</span></button>
+        </div>
+        <div class="sol-grid" id="sol-grid">
+          <article class="sol-card" data-cat="ops">
+            <div class="sol-top"><span class="sol-code font-display">HMS</span><span class="sol-cat">Operations</span></div>
+            <h3 class="font-display text-2xl uppercase">Hotel Management</h3>
+            <p class="sol-desc">Run a property from one screen — rooms, reservations and guests in sync.</p>
+            <ul class="sol-feats"><li>Reservations</li><li>Check-in / out</li><li>Housekeeping</li><li>Guest billing</li></ul>
+          </article>
+          <article class="sol-card" data-cat="ops">
+            <div class="sol-top"><span class="sol-code font-display">ERP</span><span class="sol-cat">Operations</span></div>
+            <h3 class="font-display text-2xl uppercase">Business ERP</h3>
+            <p class="sol-desc">One source of truth for a company’s operations, end to end.</p>
+            <ul class="sol-feats"><li>Purchase</li><li>Sales</li><li>Finance</li><li>Reports</li></ul>
+          </article>
+          <article class="sol-card" data-cat="ops">
+            <div class="sol-top"><span class="sol-code font-display">POS</span><span class="sol-cat">Operations</span></div>
+            <h3 class="font-display text-2xl uppercase">Billing & POS</h3>
+            <p class="sol-desc">Fast counter billing and invoicing that keeps every payment accounted for.</p>
+            <ul class="sol-feats"><li>GST invoices</li><li>POS counter</li><li>Receipts</li><li>Payments</li></ul>
+          </article>
+          <article class="sol-card" data-cat="ops">
+            <div class="sol-top"><span class="sol-code font-display">INV</span><span class="sol-cat">Operations</span></div>
+            <h3 class="font-display text-2xl uppercase">Inventory & Stock</h3>
+            <p class="sol-desc">Know what is in stock, where it is and when to reorder.</p>
+            <ul class="sol-feats"><li>Warehouses</li><li>Purchase orders</li><li>Low-stock alerts</li></ul>
+          </article>
+          <article class="sol-card" data-cat="people">
+            <div class="sol-top"><span class="sol-code font-display">CRM</span><span class="sol-cat">People & services</span></div>
+            <h3 class="font-display text-2xl uppercase">CRM & Leads</h3>
+            <p class="sol-desc">Capture every lead and move it through the pipeline to a closed deal.</p>
+            <ul class="sol-feats"><li>Lead capture</li><li>Pipeline</li><li>Follow-ups</li></ul>
+          </article>
+          <article class="sol-card" data-cat="people">
+            <div class="sol-top"><span class="sol-code font-display">HR</span><span class="sol-cat">People & services</span></div>
+            <h3 class="font-display text-2xl uppercase">HRMS & Payroll</h3>
+            <p class="sol-desc">Employees, attendance, leave and salaries without the spreadsheets.</p>
+            <ul class="sol-feats"><li>Attendance</li><li>Leave</li><li>Payroll</li></ul>
+          </article>
+          <article class="sol-card" data-cat="people">
+            <div class="sol-top"><span class="sol-code font-display">HIS</span><span class="sol-cat">People & services</span></div>
+            <h3 class="font-display text-2xl uppercase">Hospital & Clinic</h3>
+            <p class="sol-desc">Patient records, appointments and billing for clinics and hospitals.</p>
+            <ul class="sol-feats"><li>Patient records</li><li>Appointments</li><li>Prescriptions</li><li>Billing</li></ul>
+          </article>
+          <article class="sol-card" data-cat="people">
+            <div class="sol-top"><span class="sol-code font-display">SMS</span><span class="sol-cat">People & services</span></div>
+            <h3 class="font-display text-2xl uppercase">School Management</h3>
+            <p class="sol-desc">Admissions, attendance, fees and results for schools.</p>
+            <ul class="sol-feats"><li>Admissions</li><li>Fees</li><li>Attendance</li><li>Results</li></ul>
+          </article>
+          <article class="sol-card" data-cat="commerce">
+            <div class="sol-top"><span class="sol-code font-display">SHOP</span><span class="sol-cat">Commerce & bookings</span></div>
+            <h3 class="font-display text-2xl uppercase">E-commerce Store</h3>
+            <p class="sol-desc">Online stores with catalogue, cart, payments and order tracking.</p>
+            <ul class="sol-feats"><li>Catalogue</li><li>Cart & checkout</li><li>Orders</li></ul>
+          </article>
+          <article class="sol-card" data-cat="commerce">
+            <div class="sol-top"><span class="sol-code font-display">KOT</span><span class="sol-cat">Commerce & bookings</span></div>
+            <h3 class="font-display text-2xl uppercase">Restaurant & Café</h3>
+            <p class="sol-desc">From table order to kitchen to bill — one smooth flow.</p>
+            <ul class="sol-feats"><li>Table orders</li><li>KOT</li><li>Kitchen display</li><li>Billing</li></ul>
+          </article>
+          <article class="sol-card" data-cat="commerce">
+            <div class="sol-top"><span class="sol-code font-display">BOOK</span><span class="sol-cat">Commerce & bookings</span></div>
+            <h3 class="font-display text-2xl uppercase">Booking & Appointments</h3>
+            <p class="sol-desc">Self-serve slot booking with scheduling and reminders.</p>
+            <ul class="sol-feats"><li>Slot booking</li><li>Scheduling</li><li>Reminders</li></ul>
+          </article>
+          <article class="sol-card" data-cat="commerce">
+            <div class="sol-top"><span class="sol-code font-display">PROP</span><span class="sol-cat">Commerce & bookings</span></div>
+            <h3 class="font-display text-2xl uppercase">Real Estate & Property</h3>
+            <p class="sol-desc">Listings, tenants, rent collection and maintenance requests.</p>
+            <ul class="sol-feats"><li>Listings</li><li>Tenants</li><li>Rent</li><li>Maintenance</li></ul>
+          </article>
+          <article class="sol-card" data-cat="other">
+            <div class="sol-top"><span class="sol-code font-display">GST</span><span class="sol-cat">Apps & automation</span></div>
+            <h3 class="font-display text-2xl uppercase">Accounting & GST</h3>
+            <p class="sol-desc">Ledgers, GST-ready records and financial reports.</p>
+            <ul class="sol-feats"><li>Ledgers</li><li>GST</li><li>Reports</li></ul>
+          </article>
+          <article class="sol-card" data-cat="other">
+            <div class="sol-top"><span class="sol-code font-display">APP</span><span class="sol-cat">Apps & automation</span></div>
+            <h3 class="font-display text-2xl uppercase">Mobile Apps</h3>
+            <p class="sol-desc">Android and iOS apps for customers and staff.</p>
+            <ul class="sol-feats"><li>Android</li><li>iOS</li><li>Offline-first</li></ul>
+          </article>
+          <article class="sol-card" data-cat="other">
+            <div class="sol-top"><span class="sol-code font-display">FLEET</span><span class="sol-cat">Apps & automation</span></div>
+            <h3 class="font-display text-2xl uppercase">Logistics & Fleet</h3>
+            <p class="sol-desc">Dispatch, deliveries and vehicles, tracked in real time.</p>
+            <ul class="sol-feats"><li>Dispatch</li><li>Deliveries</li><li>Vehicle tracking</li></ul>
+          </article>
+          <article class="sol-card" data-cat="other">
+            <div class="sol-top"><span class="sol-code font-display">IOT</span><span class="sol-cat">Apps & automation</span></div>
+            <h3 class="font-display text-2xl uppercase">IoT & Automation</h3>
+            <p class="sol-desc">Sensor monitoring and automated workflows that remove manual work.</p>
+            <ul class="sol-feats"><li>Sensors</li><li>Dashboards</li><li>Automation</li></ul>
+          </article>
+        </div>
+        <div class="sol-cta mt-12 reveal">
+          <p class="font-display text-3xl uppercase">Need one of these — or something new?</p>
+          <div class="flex gap-4 flex-wrap">
+            <a href="https://www.vovalyx.in/contact.html" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-red text-white font-display text-xl hover-push magnetic-btn">START A PROJECT <span class="project-arrow">↗</span></a>
+            <a href="#contact" class="brutal-btn bg-white text-black font-display text-xl hover-push">TALK TO ME</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- PROJECTS -->
     <section id="projects" class="projects mt-16">
       <div class="grid-container">
         <div class="section-meta mb-8 text-center reveal-blur">
-          <span class="brutal-chip bg-yellow text-black">[ SECTION: 05 ] WORK</span>
+          <span class="brutal-chip bg-yellow text-black">[ SECTION: 08 ] WORK</span>
         </div>
         <h2 class="font-display text-7xl uppercase mb-12 text-center reveal">PROJECTS</h2>
 
@@ -388,11 +666,12 @@
                   <p class="font-bold text-sm"><strong>Impact:</strong> Single platform replacing 5+ separate tools; zero file uploads to third-party servers.</p>
                 </div>
               </div>
+              <a href="/work/uniconv" class="case-link">READ CASE STUDY →</a>
               <a href="https://uniconv-psi.vercel.app/" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-black text-white w-full text-center text-lg mt-4">VIEW LIVE <span class="project-arrow">↗</span></a>
             </div>
           </article>
 
-          <!-- Project 2: NOC Portal -->
+          <!-- Project 2: No-Due Portal -->
           <article class="brutal-card bg-white project-card reveal">
             <div class="p-6">
               <div class="flex gap-2 flex-wrap mb-4">
@@ -401,7 +680,7 @@
                 <span class="brutal-tag text-xs bg-white">PostgreSQL</span>
                 <span class="brutal-tag text-xs bg-white">HDFC Gateway</span>
               </div>
-              <h3 class="font-display text-2xl uppercase mb-2">NOC Portal</h3>
+              <h3 class="font-display text-2xl uppercase mb-2">No-Due Portal</h3>
               <p class="font-bold text-sm mb-2">No Due Clearance Management System — a multi-tenant SaaS platform for colleges.</p>
               <button class="project-expand-btn" onclick="this.closest('.project-card').classList.toggle('expanded')">[ VIEW DETAILS ↓ ]</button>
               <div class="project-details">
@@ -412,11 +691,12 @@
                   <p class="font-bold text-sm"><strong>Impact:</strong> Digitized an entirely manual clearance process; adopted institution-wide at MIT Mysore.</p>
                 </div>
               </div>
+              <a href="/work/nodue" class="case-link">READ CASE STUDY →</a>
               <a href="https://noc-portal-self.vercel.app/" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-black text-white w-full text-center text-lg mt-4">VIEW LIVE <span class="project-arrow">↗</span></a>
             </div>
           </article>
 
-          <!-- Project 3: ERP Client -->
+          <!-- Project 3: AcadOps -->
           <article class="brutal-card bg-white project-card reveal">
             <div class="p-6">
               <div class="flex gap-2 flex-wrap mb-4">
@@ -437,6 +717,7 @@
                   <p class="font-bold text-sm"><strong>Impact:</strong> Covers the full academic lifecycle from admissions to result publication with immutable compliance.</p>
                 </div>
               </div>
+              <a href="/work/acadops" class="case-link">READ CASE STUDY →</a>
               <a href="https://erp-client-9lbk.vercel.app/" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-black text-white w-full text-center text-lg mt-4">VIEW LIVE <span class="project-arrow">↗</span></a>
             </div>
           </article>
@@ -548,7 +829,7 @@
       <div class="section-bg lab-matrix" aria-hidden="true"></div>
       <div class="grid-container">
         <div class="section-meta mb-8 reveal-blur">
-          <span class="brutal-chip bg-red text-white">[ SECTION: 06 ] SECURITY LAB</span>
+          <span class="brutal-chip bg-red text-white">[ SECTION: 09 ] SECURITY LAB</span>
         </div>
         <h2 class="font-display text-7xl uppercase mb-4 text-white reveal">SECURITY LAB</h2>
         <p class="font-mono font-bold prose-cap mb-12 lab-intro reveal">Tools I've built to watch, probe and defend systems — the offensive and defensive side of the work.</p>
@@ -627,7 +908,7 @@
       <div class="section-bg bg-stripes" aria-hidden="true"></div>
       <div class="grid-container">
         <div class="section-meta mb-8 reveal-blur">
-          <span class="brutal-chip bg-black text-white">[ SECTION: 07 ] VALIDATION</span>
+          <span class="brutal-chip bg-black text-white">[ SECTION: 10 ] VALIDATION</span>
         </div>
         <h2 class="font-display text-6xl mb-8 uppercase text-black reveal">CERTIFICATIONS</h2>
 
@@ -694,7 +975,7 @@
     <section id="achievements" class="achievements mt-16">
       <div class="grid-container">
         <div class="section-meta mb-8 reveal-blur">
-          <span class="brutal-chip bg-blue text-white">[ SECTION: 08 ] MILESTONES</span>
+          <span class="brutal-chip bg-blue text-white">[ SECTION: 11 ] MILESTONES</span>
         </div>
         <h2 class="font-display text-6xl mb-8 uppercase text-black reveal">ACHIEVEMENTS</h2>
         <div class="grid-2x2 gap-6">
@@ -711,7 +992,8 @@
             </div>
             <div class="flex justify-between items-center mt-6 pt-4 border-t-3 border-black flex-wrap gap-4">
               <span class="font-mono font-bold text-xs bg-black text-white p-1.5">Issued: June 25, 2026</span>
-              <a href="assets/MIT_Mysore_Appreciation_Letter.pdf" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-white text-black p-2 px-4 text-sm hover-bg-blue">VIEW LETTER <span class="project-arrow">↗</span></a>
+              <button type="button" class="brutal-btn bg-white text-black p-2 px-4 text-sm hover-bg-blue" data-lightbox-src="assets/images/mit-appreciation-letter.webp" data-lightbox-alt="Appreciation letter from the Principal of MIT Mysore">VIEW LETTER ⤢</button>
+              <a href="assets/MIT_Mysore_Appreciation_Letter.pdf" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-white text-black p-2 px-4 text-sm hover-bg-blue">PDF <span class="project-arrow">↗</span></a>
             </div>
           </div>
           <div class="brutal-card bg-white p-8 hover-push reveal-right flex flex-col justify-between">
@@ -726,6 +1008,52 @@
               <span class="font-mono font-bold text-xs bg-black text-white p-1.5 inline-block">Marketing & Outreach</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="journey" class="journey mt-16">
+      <div class="grid-container">
+        <div class="section-meta mb-8 reveal-blur">
+          <span class="brutal-chip bg-yellow text-black">[ SECTION: 12 ] TIMELINE</span>
+        </div>
+        <h2 class="font-display text-7xl uppercase mb-12">THE JOURNEY</h2>
+        <ol class="journey-track">
+          <li class="journey-step reveal"><span class="journey-when">2024</span><div class="journey-card brutal-card bg-white"><h3 class="font-display text-2xl uppercase">Started engineering</h3><p class="font-bold text-sm">Joined Maharaja Institute of Technology Mysore — B.E. Computer Science &amp; Engineering, batch 2024–2028.</p></div></li>
+          <li class="journey-step reveal"><span class="journey-when">2025</span><div class="journey-card brutal-card bg-white"><h3 class="font-display text-2xl uppercase">Into the labs</h3><p class="font-bold text-sm">Hands-on security on TryHackMe and Hack The Box; built Python tools for log analysis, monitoring and pentesting.</p></div></li>
+          <li class="journey-step reveal"><span class="journey-when">Feb 2026</span><div class="journey-card brutal-card bg-white"><h3 class="font-display text-2xl uppercase">Google certified</h3><p class="font-bold text-sm">Completed the Google Cybersecurity Professional Certificate on 11 February 2026.</p></div></li>
+          <li class="journey-step reveal"><span class="journey-when">2026</span><div class="journey-card brutal-card bg-white"><h3 class="font-display text-2xl uppercase">ISRO BAH 2026</h3><p class="font-bold text-sm">Built Route Resilience — a satellite-imagery road-network resilience platform — for the Bharatiya Antariksh Hackathon.</p></div></li>
+          <li class="journey-step reveal"><span class="journey-when">Jun 2026</span><div class="journey-card brutal-card bg-white"><h3 class="font-display text-2xl uppercase">Recognised by the institution</h3><p class="font-bold text-sm">Official appreciation letter from the Principal for the No-Due Portal and AcadOps, now in institution-wide use.</p></div></li>
+          <li class="journey-step is-now reveal"><span class="journey-when">Now</span><div class="journey-card brutal-card bg-yellow"><h3 class="font-display text-2xl uppercase">Building Vovalyx</h3><p class="font-bold text-sm">Co-founder, CFO, CRO &amp; Security Lead — six founders, platforms live in production, and hiring.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TERMINAL -->
+    <section id="terminal" class="terminal-section mt-16" aria-labelledby="terminal-title">
+      <div class="grid-container">
+        <div class="section-meta mb-8 reveal-blur">
+          <span class="brutal-chip bg-black text-white">[ SECTION: 13 ] SHELL</span>
+        </div>
+        <h2 class="font-display text-7xl uppercase mb-4" id="terminal-title">TRY THE TERMINAL</h2>
+        <p class="font-mono font-bold mb-8">Prefer the command line? Type <code class="kbd">help</code> to explore this portfolio.</p>
+        <div class="shell brutal-card reveal" id="shell">
+          <div class="terminal-bar"><span></span><span></span><span></span><code>guest@bhavish: ~</code></div>
+          <div class="shell-body" id="shell-body" data-lenis-prevent>
+            <div class="shell-out" id="shell-out" aria-live="polite"></div>
+            <form class="shell-line" id="shell-form" autocomplete="off">
+              <label for="shell-input" class="shell-prompt">guest@bhavish:~$</label>
+              <input id="shell-input" class="shell-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command">
+            </form>
+          </div>
+        </div>
+        <div class="shell-hints mt-4" aria-label="Suggested commands">
+          <button type="button" data-cmd="whoami">whoami</button>
+          <button type="button" data-cmd="ls projects">ls projects</button>
+          <button type="button" data-cmd="cat founders">cat founders</button>
+          <button type="button" data-cmd="clients">clients</button>
+          <button type="button" data-cmd="sudo hire bhavish">sudo hire bhavish</button>
         </div>
       </div>
     </section>
@@ -810,7 +1138,7 @@
       <div>
         <p class="footer-head">Navigate</p>
         <ul class="footer-links">
-          <li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#security-lab">Security Lab</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li>
+          <li><a href="#about">About</a></li><li><a href="#founder">Founder</a></li><li><a href="#clients">Clients</a></li><li><a href="#solutions">Solutions</a></li><li><a href="#projects">Projects</a></li><li><a href="#security-lab">Security Lab</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li>
         </ul>
       </div>
       <div>
@@ -825,6 +1153,7 @@
       <div>
         <p class="footer-head">Studio</p>
         <ul class="footer-links">
+          <li><a href="/vovalyx">Founder story →</a></li>
           <li><a href="https://www.vovalyx.in/" target="_blank" rel="noopener noreferrer">vovalyx.in ↗</a></li>
           <li><a href="https://www.vovalyx.in/contact.html" target="_blank" rel="noopener noreferrer">Start a project ↗</a></li>
           <li><a href="assets/Bhavish_S_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF) ↗</a></li>
@@ -843,5 +1172,9 @@
 
   <script src="script.js" defer></script>
   <script src="motion.js" defer></script>
+  <script src="features.js" defer></script>
+  <!-- Vercel Web Analytics (enable it in the Vercel dashboard) -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

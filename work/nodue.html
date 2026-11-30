@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>No-Due Portal — Case Study · Bhavish S</title>
+  <meta name="description" content="How the No-Due Portal digitised college clearance at MIT Mysore: a multi-stage approval workflow, HDFC SmartGateway payments and 12+ role-based access.">
+  <link rel="canonical" href="https://iambhavishs.vercel.app/work/nodue">
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="%231a1d20" /><text x="50%" y="54%" font-family="monospace" font-weight="bold" font-size="70" fill="%23fff" dominant-baseline="middle" text-anchor="middle">∞</text></svg>' type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#E9C46A">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="No-Due Portal — Case Study">
+  <meta property="og:description" content="How the No-Due Portal digitised college clearance at MIT Mysore: a multi-stage approval workflow, HDFC SmartGateway payments and 12+ role-based access.">
+  <meta property="og:image" content="https://iambhavishs.vercel.app/assets/images/og-image.jpg">
+  <meta property="og:url" content="https://iambhavishs.vercel.app/work/nodue">
+  <meta property="og:site_name" content="Bhavish S Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="No-Due Portal — Case Study">
+  <meta name="twitter:description" content="How the No-Due Portal digitised college clearance at MIT Mysore: a multi-stage approval workflow, HDFC SmartGateway payments and 12+ role-based access.">
+  <meta name="twitter:image" content="https://iambhavishs.vercel.app/assets/images/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/anton-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('bs-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add('js-motion');
+      setTimeout(function () { if (!window.__motionReady) document.documentElement.classList.remove('js-motion'); }, 3500);
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/motion.css">
+  <link rel="stylesheet" href="/components.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+</head>
+<body class="subpage">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="custom-cursor" aria-hidden="true"></div>
+  <div class="pointer-spotlight" aria-hidden="true"></div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox-overlay" id="lightbox" aria-hidden="true" role="dialog" aria-label="Enlarged image view">
+    <button class="lightbox-close" aria-label="Close lightbox">✕</button>
+    <img src="" alt="Enlarged view">
+  </div>
+
+  <!-- COMMAND PALETTE -->
+  <div class="command-palette-overlay" id="command-palette-overlay" aria-hidden="true" role="dialog" aria-label="Command palette">
+    <div class="command-palette">
+      <div class="command-palette-header">
+        <span class="cmd-icon">⌘K</span>
+        <input type="text" id="command-input" placeholder="Jump to..." autocomplete="off" aria-label="Search commands">
+      </div>
+      <ul class="command-palette-list" id="command-list" role="listbox">
+      </ul>
+    </div>
+  </div>
+
+  <header class="navbar brutal-border-b" id="navbar">
+    <div class="navbar-header">
+      <a href="/" class="logo brutal-box bg-yellow" aria-label="Home">∞</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode"><span class="theme-icon" aria-hidden="true"></span></button>
+      <button class="mobile-menu-toggle font-display text-2xl" id="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+    <nav id="navLinks" class="nav-links" aria-label="Main navigation">
+      <a href="/#about" class="nav-link">About</a>
+      <a href="/vovalyx" class="nav-link">Founder</a>
+      <a href="/#projects" class="nav-link active">Projects</a>
+      <a href="/#security-lab" class="nav-link">Lab</a>
+      <a href="/#contact" class="nav-link">Contact</a>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="grid-container">
+        <p class="crumbs reveal-blur"><a href="/">Home</a> / <a href="/#projects">Work</a> / No-Due Portal</p>
+        <div class="flex gap-2 flex-wrap mb-6 reveal"><span class="brutal-tag">EdTech / SaaS</span><span class="brutal-tag">Next.js</span><span class="brutal-tag">PostgreSQL</span><span class="brutal-tag">HDFC SmartGateway</span><span class="brutal-tag">RBAC</span></div>
+        <h1 class="page-title reveal">No-Due Portal</h1>
+        <p class="page-lead reveal">A multi-tenant SaaS platform that digitises the entire No Due Certificate process for colleges — in daily use at MIT Mysore.</p>
+        <dl class="meta-row reveal"><div><dt>Client</dt><dd>MIT Mysore</dd></div><div><dt>Built with</dt><dd>Vovalyx</dd></div><div><dt>Status</dt><dd>In production</dd></div><div><dt>Roles</dt><dd>12+</dd></div></dl><div class="flex gap-4 flex-wrap mt-8 reveal"><a href="https://noc-portal-self.vercel.app/" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-red text-white font-display text-2xl hover-push magnetic-btn">VIEW LIVE <span class="project-arrow">↗</span></a><a href="/#projects" class="brutal-btn bg-white text-black font-display text-2xl hover-push">ALL PROJECTS</a></div>
+      </div>
+    </section>
+
+    <section class="page-section ">
+      <div class="grid-container">
+        <div class="section-meta mb-6 reveal-blur"><span class="brutal-chip bg-yellow text-black">[ CASE STUDY · 01 ]</span></div>
+        <h2 class="font-display text-6xl uppercase">The story</h2>
+        <div class="cs-grid">
+          <article class="cs-block brutal-card bg-white reveal"><span class="brutal-badge bg-red text-white mb-2 inline-block">01 · Problem</span><h3 class="font-display text-3xl uppercase">The problem</h3><p class="font-bold">Colleges handled No Due Certificates by hand. Students physically visited six or more departments, waited days for signatures, and attendance fines, library dues and payments were tracked on paper — with constant follow-up for staff.</p></article>
+          <article class="cs-block brutal-card bg-white reveal"><span class="brutal-badge bg-yellow text-black mb-2 inline-block">02 · Approach</span><h3 class="font-display text-3xl uppercase">The approach</h3><p class="font-bold">Make every student's progress legible: what is cleared, what needs attention and what the next action is. Route each request through a structured, multi-stage approval pipeline with payments built in.</p></article>
+          <article class="cs-block brutal-card bg-white reveal"><span class="brutal-badge bg-blue text-white mb-2 inline-block">03 · My role</span><h3 class="font-display text-3xl uppercase">My role</h3><p class="font-bold">Full-stack development with the Vovalyx team — designing role-based access across 12+ roles, the multi-tenant architecture with per-institution branding and billing plans, and the security of the payment flow.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section ">
+      <div class="grid-container">
+        
+        <h2 class="font-display text-6xl uppercase">Clearance pipeline</h2>
+        <p class="font-bold mb-6 prose-cap reveal">Every request moves through six approval stages. Each department sees only what it needs to act on.</p>
+        <div class="pipeline reveal"><span>Faculty</span><i>→</i><span>AICTE</span><i>→</i><span>Librarian</span><i>→</i><span>Accounts</span><i>→</i><span>HOD</span><i>→</i><span>Principal</span><i>→</i><span>Certificate ✓</span></div>
+      </div>
+    </section>
+
+    <section class="page-section ">
+      <div class="grid-container">
+        
+        <h2 class="font-display text-6xl uppercase">Architecture</h2>
+<div class="arch reveal" style="--cols:4"><div class="arch-node "><span class="layer">Client</span><h4>Student portal</h4><p>Clearance status, dues and next actions at a glance</p></div><div class="arch-node y"><span class="layer">Workflow</span><h4>Approval engine</h4><p>Six-stage pipeline with role-scoped queues</p></div><div class="arch-node r"><span class="layer">Payments</span><h4>HDFC SmartGateway</h4><p>Integrated payments with webhook verification</p></div><div class="arch-node b"><span class="layer">Data</span><h4>PostgreSQL</h4><p>Multi-tenant records, bulk CSV import</p></div></div><p class="font-mono text-sm mt-8 reveal">High-level view. Payment callbacks are verified server-side before any clearance changes state.</p>
+      </div>
+    </section>
+
+    <section class="page-section ">
+      <div class="grid-container">
+        
+        <h2 class="font-display text-6xl uppercase">What it does</h2>
+<ul class="feature-list"><li class="reveal">Multi-stage clearance workflow — Faculty → AICTE → Librarian → Accounts → HOD → Principal</li><li class="reveal">Integrated HDFC SmartGateway payments with webhook verification</li><li class="reveal">Bulk CSV import for students, staff and dues</li><li class="reveal">Role-based access across 12+ roles</li><li class="reveal">Multi-tenant, with per-institution branding and billing plans</li><li class="reveal">Tracks attendance fines, library dues and internal-assessment attendance</li></ul>
+      </div>
+    </section>
+
+    <section class="page-section ">
+      <div class="grid-container">
+        
+        <h2 class="font-display text-6xl uppercase">Impact</h2>
+        <div class="glance-grid reveal" style="margin-bottom:2rem">
+          <div class="glance-item"><span class="glance-num font-display">06</span><span class="glance-label">Approval stages, now one digital flow</span></div>
+          <div class="glance-item"><span class="glance-num font-display">12+</span><span class="glance-label">Roles with scoped access</span></div>
+          <div class="glance-item"><span class="glance-num font-display">01</span><span class="glance-label">Institution-wide rollout at MIT Mysore</span></div>
+          <div class="glance-item"><span class="glance-num font-display">00</span><span class="glance-label">Paper signatures needed</span></div>
+        </div>
+        <figure class="client-quote reveal">
+          <blockquote>“Through your efforts, important institutional processes have become more efficient, transparent, and user-friendly.”</blockquote>
+          <figcaption><strong>Dr. Murali S.</strong> — Principal, Maharaja Institute of Technology Mysore · Appreciation Letter, 25 June 2026</figcaption>
+        </figure>
+        <div class="flex gap-4 flex-wrap mt-6">
+          <button type="button" class="brutal-btn bg-yellow text-black text-lg hover-push" data-lightbox-src="/assets/images/mit-appreciation-letter.webp" data-lightbox-alt="Appreciation letter from the Principal of MIT Mysore">VIEW THE LETTER ⤢</button>
+          <a href="/assets/MIT_Mysore_Appreciation_Letter.pdf" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-white text-black text-lg hover-push">PDF <span class="project-arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="grid-container">
+        <a href="/work/acadops" class="next-case reveal"><span><span class="font-mono font-bold text-sm">NEXT CASE STUDY</span><br><span class="font-display uppercase">AcadOps</span></span><span class="font-display text-6xl" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-black text-white brutal-border-t p-8 mt-16">
+    <div class="grid-container footer-grid">
+      <div>
+        <p class="footer-head">Bhavish S</p>
+        <p class="font-mono text-sm footer-dim">Cybersecurity engineer &amp; full-stack developer. CFO, CRO &amp; Security Lead at Vovalyx.</p>
+      </div>
+      <div>
+        <p class="footer-head">Navigate</p>
+        <ul class="footer-links">
+          <li><a href="/#about">About</a></li><li><a href="/#founder">Founder</a></li><li><a href="/#clients">Clients</a></li><li><a href="/#solutions">Solutions</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#security-lab">Security Lab</a></li><li><a href="/#certifications">Certifications</a></li><li><a href="/#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Connect</p>
+        <ul class="footer-links">
+          <li><a href="mailto:bhavish@vovalyx.in">bhavish@vovalyx.in</a></li>
+          <li><a href="https://www.linkedin.com/in/bhavish-s-/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+          <li><a href="https://github.com/Bhavish-S" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          <li><a href="https://www.instagram.com/bhavish_s_/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Studio</p>
+        <ul class="footer-links">
+          <li><a href="/vovalyx">Founder story →</a></li>
+          <li><a href="https://www.vovalyx.in/" target="_blank" rel="noopener noreferrer">vovalyx.in ↗</a></li>
+          <li><a href="https://www.vovalyx.in/contact.html" target="_blank" rel="noopener noreferrer">Start a project ↗</a></li>
+          <li><a href="/assets/Bhavish_S_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF) ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-container footer-bottom">
+      <span class="font-mono font-bold text-sm">© 2026 BHAVISH S. BUILT WITH RAW PRECISION.</span>
+      <div class="flex gap-4 items-center">
+        <span class="font-mono text-xs footer-dim">⌘K to navigate</span>
+        <a href="/" class="font-display text-2xl hover-text-yellow">TOP <span class="project-arrow">↗</span></a>
+      </div>
+    </div>
+    <div class="footer-mega" aria-hidden="true">BHAVISH S</div>
+  </footer>
+  <script src="/script.js" defer></script>
+  <script src="/motion.js" defer></script>
+  <script src="/features.js" defer></script>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AcadOps — Case Study · Bhavish S</title>
+  <meta name="description" content="AcadOps: a governance-first, multi-tenant academic operations platform with a 10-role RBAC hierarchy, separation of duties and immutable audit logging.">
+  <link rel="canonical" href="https://iambhavishs.vercel.app/work/acadops">
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="%231a1d20" /><text x="50%" y="54%" font-family="monospace" font-weight="bold" font-size="70" fill="%23fff" dominant-baseline="middle" text-anchor="middle">∞</text></svg>' type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#E9C46A">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AcadOps — Case Study">
+  <meta property="og:description" content="AcadOps: a governance-first, multi-tenant academic operations platform with a 10-role RBAC hierarchy, separation of duties and immutable audit logging.">
+  <meta property="og:image" content="https://iambhavishs.vercel.app/assets/images/og-image.jpg">
+  <meta property="og:url" content="https://iambhavishs.vercel.app/work/acadops">
+  <meta property="og:site_name" content="Bhavish S Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AcadOps — Case Study">
+  <meta name="twitter:description" content="AcadOps: a governance-first, multi-tenant academic operations platform with a 10-role RBAC hierarchy, separation of duties and immutable audit logging.">
+  <meta name="twitter:image" content="https://iambhavishs.vercel.app/assets/images/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/anton-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('bs-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add('js-motion');
+      setTimeout(function () { if (!window.__motionReady) document.documentElement.classList.remove('js-motion'); }, 3500);
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/motion.css">
+  <link rel="stylesheet" href="/components.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+</head>
+<body class="subpage">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="custom-cursor" aria-hidden="true"></div>
+  <div class="pointer-spotlight" aria-hidden="true"></div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox-overlay" id="lightbox" aria-hidden="true" role="dialog" aria-label="Enlarged image view">
+    <button class="lightbox-close" aria-label="Close lightbox">✕</button>
+    <img src="" alt="Enlarged view">
+  </div>
+
+  <!-- COMMAND PALETTE -->
+  <div class="command-palette-overlay" id="command-palette-overlay" aria-hidden="true" role="dialog" aria-label="Command palette">
+    <div class="command-palette">
+      <div class="command-palette-header">
+        <span class="cmd-icon">⌘K</span>
+        <input type="text" id="command-input" placeholder="Jump to..." autocomplete="off" aria-label="Search commands">
+      </div>
+      <ul class="command-palette-list" id="command-list" role="listbox">
+      </ul>
+    </div>
+  </div>
+
+  <header class="navbar brutal-border-b" id="navbar">
+    <div class="navbar-header">
+      <a href="/" class="logo brutal-box bg-yellow" aria-label="Home">∞</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode"><span class="theme-icon" aria-hidden="true"></span></button>
+      <button class="mobile-menu-toggle font-display text-2xl" id="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+    <nav id="navLinks" class="nav-links" aria-label="Main navigation">
+      <a href="/#about" class="nav-link">About</a>
+      <a href="/vovalyx" class="nav-link">Founder</a>
+      <a href="/#projects" class="nav-link active">Projects</a>
+      <a href="/#security-lab" class="nav-link">Lab</a>
+      <a href="/#contact" class="nav-link">Contact</a>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="grid-container">
+        <p class="crumbs reveal-blur"><a href="/">Home</a> / <a href="/#projects">Work</a> / AcadOps</p>
+        <div class="flex gap-2 flex-wrap mb-6 reveal"><span class="brutal-tag">EdTech / SaaS</span><span class="brutal-tag">Next.js 16</span><span class="brutal-tag">Express 5</span><span class="brutal-tag">PostgreSQL</span><span class="brutal-tag">Zero-trust</span></div>
+        <h1 class="page-title reveal">AcadOps</h1>
+        <p class="page-lead reveal">A governance-first, multi-tenant academic operations system covering admissions, assessments, exams, mentorship and result publication.</p>
+        <dl class="meta-row reveal"><div><dt>Client</dt><dd>MIT Mysore</dd></div><div><dt>Built with</dt><dd>Vovalyx</dd></div><div><dt>Status</dt><dd>In production</dd></div><div><dt>Roles</dt><dd>10-tier RBAC</dd></div></dl><div class="flex gap-4 flex-wrap mt-8 reveal"><a href="https://erp-client-9lbk.vercel.app/" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-red text-white font-display text-2xl hover-push magnetic-btn">VIEW LIVE <span class="project-arrow">↗</span></a><a href="/#projects" class="brutal-btn bg-white text-black font-display text-2xl hover-push">ALL PROJECTS</a></div>
+      </div>
+    </section>
+
+    <section class="page-section ">
+      <div class="grid-container">
+        <div class="section-meta mb-6 reveal-blur"><span class="brutal-chip bg-yellow text-black">[ CASE STUDY · 02 ]</span></div>
+        <h2 class="font-display text-6xl uppercase">The story</h2>
+        <div class="cs-grid">
+          <article class="cs-block brutal-card bg-white reveal"><span class="brutal-badge bg-red text-white mb-2 inline-block">01 · Problem</span><h3 class="font-display text-3xl uppercase">The problem</h3><p class="font-bold">Engineering colleges ran admissions, assessments, exams and results across disconnected spreadsheets — with no audit trail and no real access control over who could change marks.</p></article>
+          <article class="cs-block brutal-card bg-white reveal"><span class="brutal-badge bg-yellow text-black mb-2 inline-block">02 · Approach</span><h3 class="font-display text-3xl uppercase">The approach</h3><p class="font-bold">Bring the whole academic structure into one role-aware system, and make governance the default: scoped permissions, separation of duties and an audit log nobody can rewrite.</p></article>
+          <article class="cs-block brutal-card bg-white reveal"><span class="brutal-badge bg-blue text-white mb-2 inline-block">03 · My role</span><h3 class="font-display text-3xl uppercase">My role</h3><p class="font-bold">Full-stack architecture — designing the zero-trust security model, the immutable audit logging and the complete role hierarchy.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section ">
+      <div class="grid-container">
+        
+        <h2 class="font-display text-6xl uppercase">Access scopes</h2>
+        <p class="font-bold mb-6 prose-cap reveal">Every one of the ten roles is granted one of four data scopes — so a teacher sees their own classes, a HOD their department, and only administrators see everything.</p>
+        <div class="arch reveal" style="--cols:4">
+          <div class="arch-node"><span class="layer">Scope 1</span><h4>OWN</h4><p>Only records the user created or owns</p></div>
+          <div class="arch-node y"><span class="layer">Scope 2</span><h4>ASSIGNED</h4><p>Classes, courses or mentees assigned to them</p></div>
+          <div class="arch-node r"><span class="layer">Scope 3</span><h4>DEPARTMENT</h4><p>Everything inside their department</p></div>
+          <div class="arch-node b"><span class="layer">Scope 4</span><h4>ALL</h4><p>Institution-wide, for administrators</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section ">
+      <div class="grid-container">
+        
+        <h2 class="font-display text-6xl uppercase">Separation of duties</h2>
+        <p class="font-bold mb-6 prose-cap reveal">No single person can enter and publish results. Marks move through three hands, and every step is written to the audit log.</p>
+        <div class="pipeline reveal"><span>Clerk enters marks</span><i>→</i><span>COE approves</span><i>→</i><span>Admin publishes</span><i>→</i><span>Audit log ✓</span></div>
+      </div>
+    </section>
+
+    <section class="page-section ">
+      <div class="grid-container">
+        
+        <h2 class="font-display text-6xl uppercase">Architecture</h2>
+<div class="arch reveal" style="--cols:4"><div class="arch-node "><span class="layer">Client</span><h4>Next.js 16</h4><p>Role-aware dashboards for every user type</p></div><div class="arch-node y"><span class="layer">API</span><h4>Express 5</h4><p>RBAC middleware enforces scope on every request</p></div><div class="arch-node b"><span class="layer">Data</span><h4>PostgreSQL</h4><p>Departments, programs, courses, batches, semesters</p></div><div class="arch-node r"><span class="layer">Governance</span><h4>Audit log</h4><p>Immutable record of every change</p></div></div>
+      </div>
+    </section>
+
+    <section class="page-section ">
+      <div class="grid-container">
+        
+        <h2 class="font-display text-6xl uppercase">What it does</h2>
+<ul class="feature-list"><li class="reveal">10-role RBAC hierarchy with OWN / ASSIGNED / DEPARTMENT / ALL scopes</li><li class="reveal">Full academic structure: departments, programs, courses, batches, semesters</li><li class="reveal">Attendance and internal-assessment management with edit-request approvals</li><li class="reveal">Separation-of-duties workflow: clerk entry → COE approval → admin publish</li><li class="reveal">Immutable audit logging for compliance</li><li class="reveal">Built on Next.js 16, Express 5 and PostgreSQL with a zero-trust security model</li></ul>
+      </div>
+    </section>
+
+    <section class="page-section ">
+      <div class="grid-container">
+        
+        <h2 class="font-display text-6xl uppercase">Impact</h2>
+<figure class="client-quote reveal">
+          <blockquote>“Through your efforts, important institutional processes have become more efficient, transparent, and user-friendly.”</blockquote>
+          <figcaption><strong>Dr. Murali S.</strong> — Principal, Maharaja Institute of Technology Mysore · Appreciation Letter, 25 June 2026</figcaption>
+        </figure>
+        <div class="flex gap-4 flex-wrap mt-6">
+          <button type="button" class="brutal-btn bg-yellow text-black text-lg hover-push" data-lightbox-src="/assets/images/mit-appreciation-letter.webp" data-lightbox-alt="Appreciation letter from the Principal of MIT Mysore">VIEW THE LETTER ⤢</button>
+          <a href="/assets/MIT_Mysore_Appreciation_Letter.pdf" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-white text-black text-lg hover-push">PDF <span class="project-arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="grid-container">
+        <a href="/work/uniconv" class="next-case reveal"><span><span class="font-mono font-bold text-sm">NEXT CASE STUDY</span><br><span class="font-display uppercase">UniConv</span></span><span class="font-display text-6xl" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-black text-white brutal-border-t p-8 mt-16">
+    <div class="grid-container footer-grid">
+      <div>
+        <p class="footer-head">Bhavish S</p>
+        <p class="font-mono text-sm footer-dim">Cybersecurity engineer &amp; full-stack developer. CFO, CRO &amp; Security Lead at Vovalyx.</p>
+      </div>
+      <div>
+        <p class="footer-head">Navigate</p>
+        <ul class="footer-links">
+          <li><a href="/#about">About</a></li><li><a href="/#founder">Founder</a></li><li><a href="/#clients">Clients</a></li><li><a href="/#solutions">Solutions</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#security-lab">Security Lab</a></li><li><a href="/#certifications">Certifications</a></li><li><a href="/#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Connect</p>
+        <ul class="footer-links">
+          <li><a href="mailto:bhavish@vovalyx.in">bhavish@vovalyx.in</a></li>
+          <li><a href="https://www.linkedin.com/in/bhavish-s-/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+          <li><a href="https://github.com/Bhavish-S" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          <li><a href="https://www.instagram.com/bhavish_s_/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Studio</p>
+        <ul class="footer-links">
+          <li><a href="/vovalyx">Founder story →</a></li>
+          <li><a href="https://www.vovalyx.in/" target="_blank" rel="noopener noreferrer">vovalyx.in ↗</a></li>
+          <li><a href="https://www.vovalyx.in/contact.html" target="_blank" rel="noopener noreferrer">Start a project ↗</a></li>
+          <li><a href="/assets/Bhavish_S_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF) ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-container footer-bottom">
+      <span class="font-mono font-bold text-sm">© 2026 BHAVISH S. BUILT WITH RAW PRECISION.</span>
+      <div class="flex gap-4 items-center">
+        <span class="font-mono text-xs footer-dim">⌘K to navigate</span>
+        <a href="/" class="font-display text-2xl hover-text-yellow">TOP <span class="project-arrow">↗</span></a>
+      </div>
+    </div>
+    <div class="footer-mega" aria-hidden="true">BHAVISH S</div>
+  </footer>
+  <script src="/script.js" defer></script>
+  <script src="/motion.js" defer></script>
+  <script src="/features.js" defer></script>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

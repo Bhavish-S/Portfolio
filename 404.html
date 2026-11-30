@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Access denied · Bhavish S</title>
+  <meta name="description" content="This page does not exist.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="%231a1d20" /><text x="50%" y="54%" font-family="monospace" font-weight="bold" font-size="70" fill="%23fff" dominant-baseline="middle" text-anchor="middle">∞</text></svg>' type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#E9C46A">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="404 — Access denied · Bhavish S">
+  <meta property="og:description" content="This page does not exist.">
+  <meta property="og:image" content="https://iambhavishs.vercel.app/assets/images/og-image.jpg">
+  <meta property="og:url" content="https://iambhavishs.vercel.app/404">
+  <meta property="og:site_name" content="Bhavish S Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="404 — Access denied · Bhavish S">
+  <meta name="twitter:description" content="This page does not exist.">
+  <meta name="twitter:image" content="https://iambhavishs.vercel.app/assets/images/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/anton-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('bs-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add('js-motion');
+      setTimeout(function () { if (!window.__motionReady) document.documentElement.classList.remove('js-motion'); }, 3500);
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/motion.css">
+  <link rel="stylesheet" href="/components.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+</head>
+<body class="subpage">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="custom-cursor" aria-hidden="true"></div>
+  <div class="pointer-spotlight" aria-hidden="true"></div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox-overlay" id="lightbox" aria-hidden="true" role="dialog" aria-label="Enlarged image view">
+    <button class="lightbox-close" aria-label="Close lightbox">✕</button>
+    <img src="" alt="Enlarged view">
+  </div>
+
+  <!-- COMMAND PALETTE -->
+  <div class="command-palette-overlay" id="command-palette-overlay" aria-hidden="true" role="dialog" aria-label="Command palette">
+    <div class="command-palette">
+      <div class="command-palette-header">
+        <span class="cmd-icon">⌘K</span>
+        <input type="text" id="command-input" placeholder="Jump to..." autocomplete="off" aria-label="Search commands">
+      </div>
+      <ul class="command-palette-list" id="command-list" role="listbox">
+      </ul>
+    </div>
+  </div>
+
+  <header class="navbar brutal-border-b" id="navbar">
+    <div class="navbar-header">
+      <a href="/" class="logo brutal-box bg-yellow" aria-label="Home">∞</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode"><span class="theme-icon" aria-hidden="true"></span></button>
+      <button class="mobile-menu-toggle font-display text-2xl" id="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+    <nav id="navLinks" class="nav-links" aria-label="Main navigation">
+      <a href="/#about" class="nav-link">About</a>
+      <a href="/vovalyx" class="nav-link">Founder</a>
+      <a href="/#projects" class="nav-link">Projects</a>
+      <a href="/#security-lab" class="nav-link">Lab</a>
+      <a href="/#contact" class="nav-link">Contact</a>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="notfound">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div style="position:relative;z-index:2">
+        <span class="brutal-chip bg-red text-white">[ ERROR · 404 ]</span>
+        <h1 class="page-title mt-4">404</h1>
+        <p class="font-display text-4xl uppercase">Access denied — this route doesn't exist.</p>
+        <div class="shell brutal-card">
+          <div class="terminal-bar"><span></span><span></span><span></span><code>guest@bhavish: ~</code></div>
+          <div class="shell-body">
+            <div class="shell-out"><div><span class="shell-prompt">guest@bhavish:~$</span> cd <span id="nf-path"></span></div><div class="err">bash: cd: No such file or directory</div><div class="muted">Suggested: cd / · open founder story · contact</div></div>
+          </div>
+        </div>
+        <div class="flex gap-4 flex-wrap mt-8" style="justify-content:center">
+          <a href="/" class="brutal-btn bg-yellow text-black font-display text-2xl hover-push">← BACK HOME</a>
+          <a href="/vovalyx" class="brutal-btn bg-white text-black font-display text-2xl hover-push">FOUNDER STORY</a>
+          <a href="/#contact" class="brutal-btn bg-red text-white font-display text-2xl hover-push">CONTACT</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>document.getElementById('nf-path').textContent = location.pathname;</script>
+  <footer class="bg-black text-white brutal-border-t p-8 mt-16">
+    <div class="grid-container footer-grid">
+      <div>
+        <p class="footer-head">Bhavish S</p>
+        <p class="font-mono text-sm footer-dim">Cybersecurity engineer &amp; full-stack developer. CFO, CRO &amp; Security Lead at Vovalyx.</p>
+      </div>
+      <div>
+        <p class="footer-head">Navigate</p>
+        <ul class="footer-links">
+          <li><a href="/#about">About</a></li><li><a href="/#founder">Founder</a></li><li><a href="/#clients">Clients</a></li><li><a href="/#solutions">Solutions</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#security-lab">Security Lab</a></li><li><a href="/#certifications">Certifications</a></li><li><a href="/#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Connect</p>
+        <ul class="footer-links">
+          <li><a href="mailto:bhavish@vovalyx.in">bhavish@vovalyx.in</a></li>
+          <li><a href="https://www.linkedin.com/in/bhavish-s-/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+          <li><a href="https://github.com/Bhavish-S" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          <li><a href="https://www.instagram.com/bhavish_s_/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Studio</p>
+        <ul class="footer-links">
+          <li><a href="/vovalyx">Founder story →</a></li>
+          <li><a href="https://www.vovalyx.in/" target="_blank" rel="noopener noreferrer">vovalyx.in ↗</a></li>
+          <li><a href="https://www.vovalyx.in/contact.html" target="_blank" rel="noopener noreferrer">Start a project ↗</a></li>
+          <li><a href="/assets/Bhavish_S_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF) ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-container footer-bottom">
+      <span class="font-mono font-bold text-sm">© 2026 BHAVISH S. BUILT WITH RAW PRECISION.</span>
+      <div class="flex gap-4 items-center">
+        <span class="font-mono text-xs footer-dim">⌘K to navigate</span>
+        <a href="/" class="font-display text-2xl hover-text-yellow">TOP <span class="project-arrow">↗</span></a>
+      </div>
+    </div>
+    <div class="footer-mega" aria-hidden="true">BHAVISH S</div>
+  </footer>
+  <script src="/script.js" defer></script>
+  <script src="/motion.js" defer></script>
+  <script src="/features.js" defer></script>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

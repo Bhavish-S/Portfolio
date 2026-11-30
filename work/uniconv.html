@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniConv — Case Study · Bhavish S</title>
+  <meta name="description" content="UniConv: a full-stack, browser-based file conversion platform — convert, merge, compress, secure and edit PDFs, images, audio and video.">
+  <link rel="canonical" href="https://iambhavishs.vercel.app/work/uniconv">
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="%231a1d20" /><text x="50%" y="54%" font-family="monospace" font-weight="bold" font-size="70" fill="%23fff" dominant-baseline="middle" text-anchor="middle">∞</text></svg>' type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#E9C46A">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="UniConv — Case Study">
+  <meta property="og:description" content="UniConv: a full-stack, browser-based file conversion platform — convert, merge, compress, secure and edit PDFs, images, audio and video.">
+  <meta property="og:image" content="https://iambhavishs.vercel.app/assets/images/og-image.jpg">
+  <meta property="og:url" content="https://iambhavishs.vercel.app/work/uniconv">
+  <meta property="og:site_name" content="Bhavish S Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UniConv — Case Study">
+  <meta name="twitter:description" content="UniConv: a full-stack, browser-based file conversion platform — convert, merge, compress, secure and edit PDFs, images, audio and video.">
+  <meta name="twitter:image" content="https://iambhavishs.vercel.app/assets/images/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/anton-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('bs-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add('js-motion');
+      setTimeout(function () { if (!window.__motionReady) document.documentElement.classList.remove('js-motion'); }, 3500);
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/motion.css">
+  <link rel="stylesheet" href="/components.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+</head>
+<body class="subpage">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="custom-cursor" aria-hidden="true"></div>
+  <div class="pointer-spotlight" aria-hidden="true"></div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox-overlay" id="lightbox" aria-hidden="true" role="dialog" aria-label="Enlarged image view">
+    <button class="lightbox-close" aria-label="Close lightbox">✕</button>
+    <img src="" alt="Enlarged view">
+  </div>
+
+  <!-- COMMAND PALETTE -->
+  <div class="command-palette-overlay" id="command-palette-overlay" aria-hidden="true" role="dialog" aria-label="Command palette">
+    <div class="command-palette">
+      <div class="command-palette-header">
+        <span class="cmd-icon">⌘K</span>
+        <input type="text" id="command-input" placeholder="Jump to..." autocomplete="off" aria-label="Search commands">
+      </div>
+      <ul class="command-palette-list" id="command-list" role="listbox">
+      </ul>
+    </div>
+  </div>
+
+  <header class="navbar brutal-border-b" id="navbar">
+    <div class="navbar-header">
+      <a href="/" class="logo brutal-box bg-yellow" aria-label="Home">∞</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode"><span class="theme-icon" aria-hidden="true"></span></button>
+      <button class="mobile-menu-toggle font-display text-2xl" id="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+    <nav id="navLinks" class="nav-links" aria-label="Main navigation">
+      <a href="/#about" class="nav-link">About</a>
+      <a href="/vovalyx" class="nav-link">Founder</a>
+      <a href="/#projects" class="nav-link active">Projects</a>
+      <a href="/#security-lab" class="nav-link">Lab</a>
+      <a href="/#contact" class="nav-link">Contact</a>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="grid-container">
+        <p class="crumbs reveal-blur"><a href="/">Home</a> / <a href="/#projects">Work</a> / UniConv</p>
+        <div class="flex gap-2 flex-wrap mb-6 reveal"><span class="brutal-tag">Productivity / SaaS</span><span class="brutal-tag">React</span><span class="brutal-tag">Supabase</span><span class="brutal-tag">AI</span></div>
+        <h1 class="page-title reveal">UniConv</h1>
+        <p class="page-lead reveal">The ultimate file converter — convert, merge, compress, secure and edit PDFs, images, audio and video, right in the browser.</p>
+        <dl class="meta-row reveal"><div><dt>Product</dt><dd>Vovalyx</dd></div><div><dt>Model</dt><dd>Free + Pro</dd></div><div><dt>Status</dt><dd>Live</dd></div><div><dt>Replaces</dt><dd>5+ tools</dd></div></dl><div class="flex gap-4 flex-wrap mt-8 reveal"><a href="https://uniconv-psi.vercel.app/" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-red text-white font-display text-2xl hover-push magnetic-btn">VIEW LIVE <span class="project-arrow">↗</span></a><a href="/#projects" class="brutal-btn bg-white text-black font-display text-2xl hover-push">ALL PROJECTS</a></div>
+      </div>
+    </section>
+
+    <section class="page-section ">
+      <div class="grid-container">
+        <div class="section-meta mb-6 reveal-blur"><span class="brutal-chip bg-yellow text-black">[ CASE STUDY · 03 ]</span></div>
+        <h2 class="font-display text-6xl uppercase">The story</h2>
+        <div class="cs-grid">
+          <article class="cs-block brutal-card bg-white reveal"><span class="brutal-badge bg-red text-white mb-2 inline-block">01 · Problem</span><h3 class="font-display text-3xl uppercase">The problem</h3><p class="font-bold">People juggled five or more tools and apps to convert, merge, compress and secure files — and uploaded private documents to random services along the way.</p></article>
+          <article class="cs-block brutal-card bg-white reveal"><span class="brutal-badge bg-yellow text-black mb-2 inline-block">02 · Approach</span><h3 class="font-display text-3xl uppercase">The approach</h3><p class="font-bold">One universal converter for every common format, with merge/split, encryption, AI-assisted tools and audio/video conversion — and no uploads to third-party servers.</p></article>
+          <article class="cs-block brutal-card bg-white reveal"><span class="brutal-badge bg-blue text-white mb-2 inline-block">03 · My role</span><h3 class="font-display text-3xl uppercase">My role</h3><p class="font-bold">Full-stack development — designed the architecture, built the frontend and backend, and implemented Supabase authentication for the Free and Pro tiers.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section ">
+      <div class="grid-container">
+        
+        <h2 class="font-display text-6xl uppercase">Architecture</h2>
+<div class="arch reveal" style="--cols:4"><div class="arch-node "><span class="layer">Client</span><h4>React app</h4><p>Drag-and-drop UI, no installs or downloads</p></div><div class="arch-node y"><span class="layer">Core</span><h4>Conversion engine</h4><p>Images ↔ PDF/DOCX, merge, split, compress</p></div><div class="arch-node r"><span class="layer">Security</span><h4>AES-256</h4><p>Password-protect PDFs with 256-bit AES</p></div><div class="arch-node b"><span class="layer">Accounts</span><h4>Supabase</h4><p>Authentication for Free and Pro tiers</p></div></div>
+      </div>
+    </section>
+
+    <section class="page-section ">
+      <div class="grid-container">
+        
+        <h2 class="font-display text-6xl uppercase">What it does</h2>
+<ul class="feature-list"><li class="reveal">Universal converter: PNG / JPG / WEBP ↔ PDF / DOCX</li><li class="reveal">AI-assisted watermark remover for videos and images</li><li class="reveal">PDF to Excel table extraction</li><li class="reveal">PDF merge and split</li><li class="reveal">256-bit AES PDF security</li><li class="reveal">Audio and video conversion with precise codec control</li><li class="reveal">Free and Pro tiers with Supabase-based authentication</li><li class="reveal">Zero file uploads to third-party servers</li></ul>
+      </div>
+    </section>
+
+    <section class="page-section ">
+      <div class="grid-container">
+        
+        <h2 class="font-display text-6xl uppercase">Impact</h2>
+        <div class="glance-grid reveal">
+          <div class="glance-item"><span class="glance-num font-display">5+</span><span class="glance-label">Separate tools replaced by one platform</span></div>
+          <div class="glance-item"><span class="glance-num font-display">256</span><span class="glance-label">Bit AES encryption for PDFs</span></div>
+          <div class="glance-item"><span class="glance-num font-display">02</span><span class="glance-label">Tiers: Free and Pro</span></div>
+          <div class="glance-item"><span class="glance-num font-display">00</span><span class="glance-label">Files sent to third-party servers</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="grid-container">
+        <a href="/work/nodue" class="next-case reveal"><span><span class="font-mono font-bold text-sm">NEXT CASE STUDY</span><br><span class="font-display uppercase">No-Due Portal</span></span><span class="font-display text-6xl" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-black text-white brutal-border-t p-8 mt-16">
+    <div class="grid-container footer-grid">
+      <div>
+        <p class="footer-head">Bhavish S</p>
+        <p class="font-mono text-sm footer-dim">Cybersecurity engineer &amp; full-stack developer. CFO, CRO &amp; Security Lead at Vovalyx.</p>
+      </div>
+      <div>
+        <p class="footer-head">Navigate</p>
+        <ul class="footer-links">
+          <li><a href="/#about">About</a></li><li><a href="/#founder">Founder</a></li><li><a href="/#clients">Clients</a></li><li><a href="/#solutions">Solutions</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#security-lab">Security Lab</a></li><li><a href="/#certifications">Certifications</a></li><li><a href="/#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Connect</p>
+        <ul class="footer-links">
+          <li><a href="mailto:bhavish@vovalyx.in">bhavish@vovalyx.in</a></li>
+          <li><a href="https://www.linkedin.com/in/bhavish-s-/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+          <li><a href="https://github.com/Bhavish-S" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          <li><a href="https://www.instagram.com/bhavish_s_/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Studio</p>
+        <ul class="footer-links">
+          <li><a href="/vovalyx">Founder story →</a></li>
+          <li><a href="https://www.vovalyx.in/" target="_blank" rel="noopener noreferrer">vovalyx.in ↗</a></li>
+          <li><a href="https://www.vovalyx.in/contact.html" target="_blank" rel="noopener noreferrer">Start a project ↗</a></li>
+          <li><a href="/assets/Bhavish_S_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF) ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-container footer-bottom">
+      <span class="font-mono font-bold text-sm">© 2026 BHAVISH S. BUILT WITH RAW PRECISION.</span>
+      <div class="flex gap-4 items-center">
+        <span class="font-mono text-xs footer-dim">⌘K to navigate</span>
+        <a href="/" class="font-display text-2xl hover-text-yellow">TOP <span class="project-arrow">↗</span></a>
+      </div>
+    </div>
+    <div class="footer-mega" aria-hidden="true">BHAVISH S</div>
+  </footer>
+  <script src="/script.js" defer></script>
+  <script src="/motion.js" defer></script>
+  <script src="/features.js" defer></script>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
