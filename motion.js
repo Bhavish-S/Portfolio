@@ -415,9 +415,11 @@
       });
     });
 
-    // Hero drifts up and fades as you leave it
+    // Hero drifts up gently as you leave it. No opacity fade: if the scroll
+    // state ever desyncs (zoom, frozen tab, restored scroll) the hero must
+    // never be left dimmed.
     gsap.to('#hero > .grid-container', {
-      yPercent: -18, opacity: 0.25, ease: 'none',
+      yPercent: -10, ease: 'none',
       scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true },
     });
     gsap.to('.hero-shapes', {
@@ -459,6 +461,11 @@
 
     // Recalculate after fonts swap in (Anton changes heading heights)
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+    // Re-sync scroll animations when the page comes back from the back/forward
+    // cache, a frozen background tab, or a zoom change.
+    const resync = () => { if (lenis) lenis.resize(); ScrollTrigger.refresh(); ScrollTrigger.update(); };
+    window.addEventListener('pageshow', (e) => { if (e.persisted) resync(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); });
     document.getElementById('toggle-projects-btn')?.addEventListener('click', () => setTimeout(() => ScrollTrigger.refresh(), 50));
   }
 
