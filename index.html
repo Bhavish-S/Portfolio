@@ -816,6 +816,175 @@
               <span class="brutal-btn bg-white text-black w-full text-center text-lg mt-4 is-static">DEPLOYED AT MIT MYSORE</span>
             </div>
           </article>
+
+          <!-- Project 8: VovaScore — MITM Examination System (Vovalyx, private repo) -->
+          <article class="brutal-card bg-white project-card reveal">
+            <div class="p-6">
+              <div class="flex gap-2 flex-wrap mb-4">
+                <span class="brutal-tag text-xs">EdTech/Assessment</span>
+                <span class="brutal-tag text-xs bg-yellow">With Vovalyx</span>
+                <span class="brutal-tag text-xs bg-white">Next.js 16</span>
+                <span class="brutal-tag text-xs bg-white">Fastify</span>
+                <span class="brutal-tag text-xs bg-white">PostgreSQL</span>
+              </div>
+              <h3 class="font-display text-2xl uppercase mb-2">VovaScore</h3>
+              <p class="font-bold text-sm mb-2">MITM Examination System — online MCQ tests run by MIT Mysore and open to students across India.</p>
+              <button class="project-expand-btn" onclick="this.closest('.project-card').classList.toggle('expanded')">[ VIEW DETAILS ↓ ]</button>
+              <div class="project-details">
+                <div class="mt-4 p-4 bg-yellow border-3 border-black">
+                  <p class="font-bold text-sm mb-2"><strong>Problem:</strong> Running multiple-choice tests across departments meant scattered question banks, manual marking and no fair-play guarantees once tests opened to students outside the campus.</p>
+                  <p class="font-bold text-sm mb-2"><strong>Approach:</strong> Five-role workflow (Principal, HOD, Teacher, COE, Student) with shared subject question banks and Excel bulk import. Each attempt draws its own randomised paper, frozen on the server; the server holds the clock and the answer key, auto-submits at time-out, and re-marks every affected attempt when a key correction is approved.</p>
+                  <p class="font-bold text-sm"><strong>Impact:</strong> Students see their marks the moment they submit, and every step is written to an activity log that cannot be edited or deleted.</p>
+                </div>
+              </div>
+              <a href="https://vovascore.vercel.app/" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-black text-white w-full text-center text-lg mt-4">VIEW LIVE <span class="project-arrow">↗</span></a>
+            </div>
+          </article>
+
+          <!-- Project 9: ProctorIQ — Smart Exam (private repo) -->
+          <article class="brutal-card bg-white project-card reveal">
+            <div class="p-6">
+              <div class="flex gap-2 flex-wrap mb-4">
+                <span class="brutal-tag text-xs">EdTech/Proctoring</span>
+                <span class="brutal-tag text-xs bg-white">React</span>
+                <span class="brutal-tag text-xs bg-white">Express</span>
+                <span class="brutal-tag text-xs bg-white">PostgreSQL</span>
+                <span class="brutal-tag text-xs bg-white">In-browser AI</span>
+              </div>
+              <h3 class="font-display text-2xl uppercase mb-2">ProctorIQ</h3>
+              <p class="font-bold text-sm mb-2">Online exam monitoring &amp; anti-cheating system with database-enforced integrity.</p>
+              <button class="project-expand-btn" onclick="this.closest('.project-card').classList.toggle('expanded')">[ VIEW DETAILS ↓ ]</button>
+              <div class="project-details">
+                <div class="mt-4 p-4 bg-yellow border-3 border-black">
+                  <p class="font-bold text-sm mb-2"><strong>Problem:</strong> Online exams are easy to game — tab switching, a second person in the room, a phone on the desk — and penalties applied in app code can go wrong when violations arrive at once.</p>
+                  <p class="font-bold text-sm mb-2"><strong>Approach:</strong> Admin, Proctor and Student roles. In-browser face, multiple-face, phone and speech detection plus tab, fullscreen, clipboard and DevTools checks feed a trust score; PostgreSQL triggers and stored procedures deduct points and auto-terminate below the exam's minimum. Per-student shuffled papers, live monitoring, extra-time requests and webcam recordings for review.</p>
+                  <p class="font-bold text-sm"><strong>Impact:</strong> Penalties, terminations and grading stay correct under concurrent violations, and admins can retune every penalty without a code change.</p>
+                </div>
+              </div>
+              <a href="https://online-exam-monitoring-system.vercel.app/" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-black text-white w-full text-center text-lg mt-4">VIEW LIVE <span class="project-arrow">↗</span></a>
+            </div>
+          </article>
+
+          <!-- Project 10: Inklly -->
+          <article class="brutal-card bg-white project-card reveal">
+            <div class="p-6">
+              <div class="flex gap-2 flex-wrap mb-4">
+                <span class="brutal-tag text-xs">SaaS/Retail</span>
+                <span class="brutal-tag text-xs bg-white">TypeScript</span>
+                <span class="brutal-tag text-xs bg-white">React</span>
+                <span class="brutal-tag text-xs bg-white">Node.js</span>
+                <span class="brutal-tag text-xs bg-white">Razorpay/UPI</span>
+              </div>
+              <h3 class="font-display text-2xl uppercase mb-2">Inklly</h3>
+              <p class="font-bold text-sm mb-2">Cloud-connected print shop automation &amp; self-service document OS.</p>
+              <button class="project-expand-btn" onclick="this.closest('.project-card').classList.toggle('expanded')">[ VIEW DETAILS ↓ ]</button>
+              <div class="project-details">
+                <div class="mt-4 p-4 bg-yellow border-3 border-black">
+                  <p class="font-bold text-sm mb-2"><strong>Problem:</strong> Print shops juggle files forwarded on WhatsApp, malware-prone USB drives and manual queues, with prices worked out by hand at the counter.</p>
+                  <p class="font-bold text-sm mb-2"><strong>Approach:</strong> Customers scan a counter QR code to upload PDFs and images, crop and enhance them, choose copies, colour, duplex and page ranges, and get a server-side quote to the paisa plus a 4-digit pickup token. A merchant counter POS shows the live queue, routes colour and B&amp;W files to the right printer through a desktop agent, and records cash or UPI at handover in an append-only ledger.</p>
+                  <p class="font-bold text-sm"><strong>Impact:</strong> Turns any countertop into a self-service print station — multi-tenant, with no app install for customers.</p>
+                </div>
+              </div>
+              <a href="https://inklly.vercel.app/" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-black text-white w-full text-center text-lg mt-4">VIEW LIVE <span class="project-arrow">↗</span></a>
+              <a href="https://github.com/Bhavish-S/Inklly" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-white text-black w-full text-center text-lg mt-4">VIEW REPO <span class="project-arrow">↗</span></a>
+            </div>
+          </article>
+
+          <!-- Project 11: Liltwise -->
+          <article class="brutal-card bg-white project-card reveal">
+            <div class="p-6">
+              <div class="flex gap-2 flex-wrap mb-4">
+                <span class="brutal-tag text-xs">AI/Productivity</span>
+                <span class="brutal-tag text-xs bg-white">Next.js 16</span>
+                <span class="brutal-tag text-xs bg-white">Electron</span>
+                <span class="brutal-tag text-xs bg-white">OpenAI</span>
+              </div>
+              <h3 class="font-display text-2xl uppercase mb-2">Liltwise</h3>
+              <p class="font-bold text-sm mb-2">Your AI co-presenter — prepare event-specific speaking scripts and present them with a desktop companion.</p>
+              <button class="project-expand-btn" onclick="this.closest('.project-card').classList.toggle('expanded')">[ VIEW DETAILS ↓ ]</button>
+              <div class="project-details">
+                <div class="mt-4 p-4 bg-yellow border-3 border-black">
+                  <p class="font-bold text-sm mb-2"><strong>Problem:</strong> Speakers lose their words on stage, and generic scripts ignore the details of the event they are speaking at.</p>
+                  <p class="font-bold text-sm mb-2"><strong>Approach:</strong> A website (Event Brain) takes event details and uploaded TXT, Markdown, PDF or DOCX guides, generates a structured script through a server-side AI connection, and exports Markdown or text. A macOS/Windows Electron companion receives the script over a one-time-code local connection for presenting.</p>
+                  <p class="font-bold text-sm"><strong>Impact:</strong> Event-aware scripts from prep to stage, with drafts kept only in the browser session.</p>
+                </div>
+              </div>
+              <a href="https://github.com/Bhavish-S/Liltwise" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-white text-black w-full text-center text-lg mt-4">VIEW REPO <span class="project-arrow">↗</span></a>
+            </div>
+          </article>
+
+          <!-- Project 12: Appointment System (private repo, no public demo) -->
+          <article class="brutal-card bg-white project-card reveal">
+            <div class="p-6">
+              <div class="flex gap-2 flex-wrap mb-4">
+                <span class="brutal-tag text-xs">HealthTech</span>
+                <span class="brutal-tag text-xs bg-white">Next.js 16</span>
+                <span class="brutal-tag text-xs bg-white">Prisma</span>
+                <span class="brutal-tag text-xs bg-white">PostgreSQL</span>
+                <span class="brutal-tag text-xs bg-white">NextAuth</span>
+              </div>
+              <h3 class="font-display text-2xl uppercase mb-2">Appointment System</h3>
+              <p class="font-bold text-sm mb-2">Doctor appointment booking platform with admin, doctor and patient portals.</p>
+              <button class="project-expand-btn" onclick="this.closest('.project-card').classList.toggle('expanded')">[ VIEW DETAILS ↓ ]</button>
+              <div class="project-details">
+                <div class="mt-4 p-4 bg-yellow border-3 border-black">
+                  <p class="font-bold text-sm mb-2"><strong>Problem:</strong> Clinics took bookings by phone and paper, with no shared view of doctor schedules or who had booked which slot.</p>
+                  <p class="font-bold text-sm mb-2"><strong>Approach:</strong> Three role-based portals: admins manage doctors, specialties and sessions; doctors see their schedules and appointments; patients browse doctors and book sessions. Built on Next.js with Prisma, PostgreSQL and NextAuth authentication, and containerised with Docker.</p>
+                  <p class="font-bold text-sm"><strong>Impact:</strong> Brings doctor schedules, specialties and patient bookings into one system.</p>
+                </div>
+              </div>
+              <span class="brutal-btn bg-white text-black w-full text-center text-lg mt-4 is-static">PRIVATE PROJECT</span>
+            </div>
+          </article>
+
+          <!-- Project 13: India Rainfall (Vovalyx) -->
+          <article class="brutal-card bg-white project-card reveal">
+            <div class="p-6">
+              <div class="flex gap-2 flex-wrap mb-4">
+                <span class="brutal-tag text-xs">Data/Climate</span>
+                <span class="brutal-tag text-xs bg-yellow">With Vovalyx</span>
+                <span class="brutal-tag text-xs bg-white">Svelte</span>
+                <span class="brutal-tag text-xs bg-white">Python</span>
+                <span class="brutal-tag text-xs bg-white">Cloudflare</span>
+              </div>
+              <h3 class="font-display text-2xl uppercase mb-2">India Rainfall</h3>
+              <p class="font-bold text-sm mb-2">Daily rainfall for every place in India, 1901–2025, from IMD's 0.25° gridded data.</p>
+              <button class="project-expand-btn" onclick="this.closest('.project-card').classList.toggle('expanded')">[ VIEW DETAILS ↓ ]</button>
+              <div class="project-details">
+                <div class="mt-4 p-4 bg-yellow border-3 border-black">
+                  <p class="font-bold text-sm mb-2"><strong>Problem:</strong> 125 years of IMD rainfall data sits in raw gridded files that ordinary people cannot search or read.</p>
+                  <p class="font-bold text-sm mb-2"><strong>Approach:</strong> A Python pipeline turns 4,964 grid cells × 45,656 days into static data served by a serverless Svelte dashboard on Cloudflare. Search 548,893 places (old names like Bombay work), see the day in IMD intensity terms, monthly comparison with the 1971–2020 normal, trends, a calendar heat-map and an all-India map with state and district averages.</p>
+                  <p class="font-bold text-sm"><strong>Impact:</strong> Any city, village, district or state, any date since 1901, answered in milliseconds — free, with no server and no login.</p>
+                </div>
+              </div>
+              <a href="https://india-rainfall.india-rainfall-web.workers.dev/" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-black text-white w-full text-center text-lg mt-4">VIEW LIVE <span class="project-arrow">↗</span></a>
+              <a href="https://github.com/yashas1519-pixel/india-rainfall" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-white text-black w-full text-center text-lg mt-4">VIEW REPO <span class="project-arrow">↗</span></a>
+            </div>
+          </article>
+
+          <!-- Project 14: DevalayaKarnataka (Vovalyx, private repo) -->
+          <article class="brutal-card bg-white project-card reveal">
+            <div class="p-6">
+              <div class="flex gap-2 flex-wrap mb-4">
+                <span class="brutal-tag text-xs">Culture/Community</span>
+                <span class="brutal-tag text-xs bg-yellow">With Vovalyx</span>
+                <span class="brutal-tag text-xs bg-white">Next.js 16</span>
+                <span class="brutal-tag text-xs bg-white">Neon PostgreSQL</span>
+                <span class="brutal-tag text-xs bg-white">Drizzle ORM</span>
+              </div>
+              <h3 class="font-display text-2xl uppercase mb-2">DevalayaKarnataka</h3>
+              <p class="font-bold text-sm mb-2">The comprehensive temple directory of Karnataka — community-driven and moderated.</p>
+              <button class="project-expand-btn" onclick="this.closest('.project-card').classList.toggle('expanded')">[ VIEW DETAILS ↓ ]</button>
+              <div class="project-details">
+                <div class="mt-4 p-4 bg-yellow border-3 border-black">
+                  <p class="font-bold text-sm mb-2"><strong>Problem:</strong> Karnataka's temples, from Hoysala landmarks to village shrines, had no single, reliable record of their history, deities, timings and locations.</p>
+                  <p class="font-bold text-sm mb-2"><strong>Approach:</strong> Contributors submit temples through a 5-step wizard (deity and pooja details, history and architecture, connectivity, photos and GPS); admins review before publishing. Visitors search and filter by district, deity and type, explore an interactive Leaflet map, find nearby temples by GPS and follow a festival calendar.</p>
+                  <p class="font-bold text-sm"><strong>Impact:</strong> A growing digital record of temple heritage across all 31 districts of Karnataka.</p>
+                </div>
+              </div>
+              <a href="https://devalaya.co.in/" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-black text-white w-full text-center text-lg mt-4">VIEW LIVE <span class="project-arrow">↗</span></a>
+            </div>
+          </article>
         </div>
         
         <div class="text-center mt-12">

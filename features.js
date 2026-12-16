@@ -108,6 +108,12 @@
     ['placepro', 'MITM PlacePro', 'Campus placement management system', 'https://mitm-placepro.vercel.app/'],
     ['mrf', 'MRF', 'Maharaja Research Foundation research portal', 'https://www.mitmresearch.in/'],
     ['petcommunity', 'PetCommunity', 'Community platform for pet owners', 'https://petcommunity-puce.vercel.app/'],
+    ['vovascore', 'VovaScore', 'Online MCQ examination system (with Vovalyx)', 'https://vovascore.vercel.app/'],
+    ['proctoriq', 'ProctorIQ', 'Online exam proctoring & anti-cheating', 'https://online-exam-monitoring-system.vercel.app/'],
+    ['inklly', 'Inklly', 'Print shop automation & self-service SaaS', 'https://inklly.vercel.app/'],
+    ['liltwise', 'Liltwise', 'AI co-presenter: website + desktop app', 'https://github.com/Bhavish-S/Liltwise'],
+    ['rainfall', 'India Rainfall', 'Daily rainfall for India, 1901–2025 (with Vovalyx)', 'https://india-rainfall.india-rainfall-web.workers.dev/'],
+    ['devalaya', 'DevalayaKarnataka', 'Temple directory of Karnataka (with Vovalyx)', 'https://devalaya.co.in/'],
   ];
 
   const COMMANDS = {
