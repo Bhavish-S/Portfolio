@@ -103,10 +103,10 @@
 
   const PROJECTS = [
     ['uniconv', 'UniConv', 'Browser-based file conversion SaaS', '/work/uniconv'],
-    ['nodue', 'No-Due Portal', 'Multi-tenant clearance + payments for colleges', '/work/nodue'],
+    ['nodue', 'No-Due Portal', 'Clearance + payments for colleges · 5,000+ users', '/work/nodue'],
     ['acadops', 'AcadOps', 'Governance-first academic operations platform', '/work/acadops'],
     ['placepro', 'MITM PlacePro', 'Campus placement management system', 'https://mitm-placepro.vercel.app/'],
-    ['mrf', 'MRF', 'Maharaja Research Foundation research portal', 'https://www.mitmresearch.in/'],
+    ['mrf', 'MRF', 'Maharaja Research Foundation portal · 800 users', 'https://www.mitmresearch.in/'],
     ['petcommunity', 'PetCommunity', 'Community platform for pet owners', 'https://petcommunity-puce.vercel.app/'],
     ['vovascore', 'VovaScore', 'Online MCQ examination system (with Vovalyx)', 'https://vovascore.vercel.app/'],
     ['proctoriq', 'ProctorIQ', 'Online exam proctoring & anti-cheating', 'https://online-exam-monitoring-system.vercel.app/'],
