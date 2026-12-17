@@ -356,6 +356,8 @@ code.kbd, .kbd {
 :root[data-theme="dark"] .sol-filter.is-active span { background: #1A1D20; color: var(--c-yellow); }
 :root[data-theme="dark"] .sol-count { --c-black: #1A1D20; border-color: #1A1D20; }
 
+.client-also { opacity: 0.85; }
+
 /* Case-study link on project cards */
 .case-link {
   display: inline-block;

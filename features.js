@@ -114,6 +114,12 @@
     ['liltwise', 'Liltwise', 'AI co-presenter: website + desktop app', 'https://github.com/Bhavish-S/Liltwise'],
     ['rainfall', 'India Rainfall', 'Daily rainfall for India, 1901–2025 (with Vovalyx)', 'https://india-rainfall.india-rainfall-web.workers.dev/'],
     ['devalaya', 'DevalayaKarnataka', 'Temple directory of Karnataka (with Vovalyx)', 'https://devalaya.co.in/'],
+    ['ems', 'Exam Management System', 'Offline-first exam platform, RSA-signed results (MIT Mysore)', '/#projects'],
+    ['nirf', 'NIRF Data Portal', 'NIRF ranking data collection and analytics (MIT Mysore)', '/#projects'],
+    ['obe', 'OBE CO-PO Attainment', 'Outcome-based education attainment system (MIT Mysore CSE)', '/#projects'],
+    ['claimai', 'Claim AI', 'AI fact-checking pipeline (LangGraph)', 'https://github.com/Bhavish-S/Claim_Ai'],
+    ['floraguard', 'FloraGuard AI', 'Offline plant-disease diagnosis (Gemini)', 'https://github.com/Bhavish-S/LeafCure'],
+    ['budget', 'Budget Allocator', 'Knapsack-DP investment allocation', 'https://github.com/Bhavish-S/budget-allocator'],
   ];
 
   const COMMANDS = {
@@ -166,7 +172,8 @@
     skills: () => print(
       'security   SIEM · log correlation · pentesting · vuln assessment · incident response · Nmap · Linux\n' +
       'languages  Python · Go · TypeScript · JavaScript\n' +
-      'stack      React · Next.js · NestJS · Express · PostgreSQL · Supabase · Vercel'),
+      'stack      React · Next.js · NestJS · Express · PostgreSQL · Supabase · Vercel\n' +
+      'ai         LangGraph · OpenAI · Gemini · Tavily'),
     certs: () => print('Google Cybersecurity Professional Certificate (Feb 2026) — ' +
       link('https://coursera.org/verify/professional-cert/I4I0BFTGQ6G2', 'verify') + '\n+ 8 course certificates. <span class="muted">goto certifications</span>'),
     lab: () => print('siem-dashboard  · pentest-toolkit · monitor_situation (NOC) · route_resilience (ISRO BAH 2026)\n<span class="muted">goto security-lab</span>'),

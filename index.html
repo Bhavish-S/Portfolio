@@ -241,6 +241,11 @@
             </div>
           </div>
           <div class="skill-group brutal-card bg-white p-6 col-span-2 reveal">
+            <h3 class="font-mono font-bold border-b-3 border-black pb-2 mb-4 inline-block uppercase">AI &amp; LLM Tooling</h3>
+            <div class="flex gap-2 flex-wrap mt-2">
+              <span class="brutal-tag">LangGraph</span><span class="brutal-tag">OpenAI API</span><span class="brutal-tag">Gemini</span><span class="brutal-tag">Tavily Search</span><span class="brutal-tag">AI Fact-Checking</span><span class="brutal-tag">Computer Vision (in-browser)</span>
+            </div>
+          <div class="skill-group brutal-card bg-white p-6 col-span-2 reveal">
             <h3 class="font-mono font-bold border-b-3 border-black pb-2 mb-4 inline-block uppercase">Other</h3>
             <div class="flex gap-2 flex-wrap mt-2">
               <span class="brutal-tag">Data Structures & Algorithms</span><span class="brutal-tag">Dynamic Programming</span><span class="brutal-tag">Graph Algorithms</span><span class="brutal-tag">Geospatial & Satellite Image Analysis</span><span class="brutal-tag">RBAC Systems</span><span class="brutal-tag">Payment Integration</span><span class="brutal-tag">TryHackMe</span><span class="brutal-tag">Hack The Box</span><span class="brutal-tag">GeeksforGeeks</span>
@@ -483,6 +488,7 @@
               <li><span>College ERP</span><em>Records, attendance, exams</em></li>
               <li><span>Hall Ticket Generator</span><em>Exam automation</em></li>
             </ul>
+            <p class="font-mono font-bold text-sm mt-4 client-also"><strong>Also built for MIT Mysore:</strong> Exam Management System · NIRF Data Portal · OBE CO-PO Attainment</p>
             <figure class="client-quote">
               <blockquote>“Through your efforts, important institutional processes have become more efficient, transparent, and user-friendly.”</blockquote>
               <figcaption><strong>Dr. Murali S.</strong> — Principal, MIT Mysore · Appreciation Letter, 25 June 2026</figcaption>
@@ -724,6 +730,80 @@
         </div>
 
         <div id="hidden-projects" style="display: none;" class="grid-auto gap-8 mt-8">
+          <!-- Exam Management System -->
+          <article class="brutal-card bg-white project-card reveal">
+            <div class="p-6">
+              <div class="flex gap-2 flex-wrap mb-4">
+                <span class="brutal-tag text-xs">EdTech/Security</span>
+                <span class="brutal-tag text-xs bg-white">Java</span>
+                <span class="brutal-tag text-xs bg-white">React 19</span>
+                <span class="brutal-tag text-xs bg-white">PostgreSQL</span>
+                <span class="brutal-tag text-xs bg-white">RSA-2048</span>
+              </div>
+              <h3 class="font-display text-2xl uppercase mb-2">Exam Management System</h3>
+              <p class="font-bold text-sm mb-2">Offline-first, cryptographically secured examination platform for an autonomous college.</p>
+              <button class="project-expand-btn" onclick="this.closest('.project-card').classList.toggle('expanded')">[ VIEW DETAILS ↓ ]</button>
+              <div class="project-details">
+                <div class="mt-4 p-4 bg-yellow border-3 border-black">
+                  <p class="font-bold text-sm mb-2"><strong>Problem:</strong> Lab exams have to run on campus machines without relying on the internet — while question papers and results must not be tampered with on their way between the lab and the exam office.</p>
+                  <p class="font-bold text-sm mb-2"><strong>Approach:</strong> Six services: HOD/Faculty/Principal, COE and student portals, an OCR document converter, a central Java backend and an isolated lab server. A question bank with 4-set shuffling, fullscreen-locked exams with focus tracking, auto-grading, and RSA-2048 signed result packages the central server verifies before COE approval and release.</p>
+                  <p class="font-bold text-sm mb-2"><strong>Role:</strong> Built with the Vovalyx team for MIT Mysore.</p>
+                  <p class="font-bold text-sm"><strong>Impact:</strong> The whole exam workflow — question bank to released results on HOD and Principal dashboards — runs over the campus LAN, with each server holding only its own private key.</p>
+                </div>
+              </div>
+              <span class="brutal-btn bg-white text-black w-full text-center text-lg mt-4 is-static">BUILT FOR MIT MYSORE</span>
+            </div>
+          </article>
+
+          <!-- NIRF Data Portal -->
+          <article class="brutal-card bg-white project-card reveal">
+            <div class="p-6">
+              <div class="flex gap-2 flex-wrap mb-4">
+                <span class="brutal-tag text-xs">EdTech/Analytics</span>
+                <span class="brutal-tag text-xs bg-white">Next.js</span>
+                <span class="brutal-tag text-xs bg-white">Supabase</span>
+                <span class="brutal-tag text-xs bg-white">Zod</span>
+                <span class="brutal-tag text-xs bg-white">Recharts</span>
+              </div>
+              <h3 class="font-display text-2xl uppercase mb-2">NIRF Data Portal</h3>
+              <p class="font-bold text-sm mb-2">Data collection and analytics portal for NIRF Engineering rankings.</p>
+              <button class="project-expand-btn" onclick="this.closest('.project-card').classList.toggle('expanded')">[ VIEW DETAILS ↓ ]</button>
+              <div class="project-details">
+                <div class="mt-4 p-4 bg-yellow border-3 border-black">
+                  <p class="font-bold text-sm mb-2"><strong>Problem:</strong> NIRF ranking data lives in five official Excel templates — 36 sheets and 2,282 formulas — that many departments have to fill in accurately.</p>
+                  <p class="font-bold text-sm mb-2"><strong>Approach:</strong> Role-scoped portals for Super Admin, Dean, HOD, NIRF Coordinator and Developer; guided, validated web forms; staged import and export in the original Excel format; analytics dashboards and append-only audit logs across all five modules (TLR, RP, GO, OI, PR).</p>
+                  <p class="font-bold text-sm mb-2"><strong>Role:</strong> Built with the Vovalyx team for MIT Mysore.</p>
+                  <p class="font-bold text-sm"><strong>Impact:</strong> One place to collect, check and export the institution's NIRF data, with every change logged and the original workbooks left untouched.</p>
+                </div>
+              </div>
+              <span class="brutal-btn bg-white text-black w-full text-center text-lg mt-4 is-static">BUILT FOR MIT MYSORE</span>
+            </div>
+          </article>
+
+          <!-- OBE CO-PO Attainment -->
+          <article class="brutal-card bg-white project-card reveal">
+            <div class="p-6">
+              <div class="flex gap-2 flex-wrap mb-4">
+                <span class="brutal-tag text-xs">EdTech/Academics</span>
+                <span class="brutal-tag text-xs bg-white">TypeScript</span>
+                <span class="brutal-tag text-xs bg-white">TanStack Table</span>
+                <span class="brutal-tag text-xs bg-white">IndexedDB</span>
+              </div>
+              <h3 class="font-display text-2xl uppercase mb-2">OBE CO-PO Attainment</h3>
+              <p class="font-bold text-sm mb-2">Outcome-Based Education course file and CO-PO attainment system for the CSE department.</p>
+              <button class="project-expand-btn" onclick="this.closest('.project-card').classList.toggle('expanded')">[ VIEW DETAILS ↓ ]</button>
+              <div class="project-details">
+                <div class="mt-4 p-4 bg-yellow border-3 border-black">
+                  <p class="font-bold text-sm mb-2"><strong>Problem:</strong> CO and PO attainment for each course was worked out in complex Excel workbooks that were hard to update and to compare across courses.</p>
+                  <p class="font-bold text-sm mb-2"><strong>Approach:</strong> A zero-backend web app seeded from the department's workbooks: spreadsheet-style marks entry with paste from Excel, an editable marks scheme and CO-PO mapping, CO/PO attainment with filters, drill-downs, bar and radar charts, and cross-course comparison. Data saves in the browser and exports to Excel, CSV and PDF reports.</p>
+                  <p class="font-bold text-sm mb-2"><strong>Role:</strong> Built with the Vovalyx team for MIT Mysore's CSE department.</p>
+                  <p class="font-bold text-sm"><strong>Impact:</strong> Attainment results checked against the original Excel calculations, and new courses added through configuration instead of code.</p>
+                </div>
+              </div>
+              <span class="brutal-btn bg-white text-black w-full text-center text-lg mt-4 is-static">BUILT FOR MIT MYSORE</span>
+            </div>
+          </article>
+
           <!-- Project 4: MITM PlacePro -->
           <article class="brutal-card bg-white project-card reveal">
             <div class="p-6">
@@ -982,6 +1062,75 @@
                 </div>
               </div>
               <a href="https://devalaya.co.in/" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-black text-white w-full text-center text-lg mt-4">VIEW LIVE <span class="project-arrow">↗</span></a>
+            </div>
+          </article>
+
+          <!-- Claim AI -->
+          <article class="brutal-card bg-white project-card reveal">
+            <div class="p-6">
+              <div class="flex gap-2 flex-wrap mb-4">
+                <span class="brutal-tag text-xs">AI/Fact-checking</span>
+                <span class="brutal-tag text-xs bg-white">LangGraph</span>
+                <span class="brutal-tag text-xs bg-white">Tavily</span>
+                <span class="brutal-tag text-xs bg-white">TypeScript</span>
+              </div>
+              <h3 class="font-display text-2xl uppercase mb-2">Claim AI</h3>
+              <p class="font-bold text-sm mb-2">AI pipeline that checks the factual accuracy of any text.</p>
+              <button class="project-expand-btn" onclick="this.closest('.project-card').classList.toggle('expanded')">[ VIEW DETAILS ↓ ]</button>
+              <div class="project-details">
+                <div class="mt-4 p-4 bg-yellow border-3 border-black">
+                  <p class="font-bold text-sm mb-2"><strong>Problem:</strong> Text written by LLMs — or by people — can contain confident claims that simply are not true.</p>
+                  <p class="font-bold text-sm mb-2"><strong>Approach:</strong> A three-part LangGraph system: a claim extractor that pulls out factual claims (Claimify method), a verifier that checks each claim against live web evidence through Tavily Search, and a fact checker that compiles the result.</p>
+                  <p class="font-bold text-sm"><strong>Impact:</strong> A claim-by-claim accuracy report instead of a single yes-or-no verdict.</p>
+                </div>
+              </div>
+              <a href="https://github.com/Bhavish-S/Claim_Ai" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-black text-white w-full text-center text-lg mt-4">VIEW ON GITHUB <span class="project-arrow">↗</span></a>
+            </div>
+          </article>
+
+          <!-- FloraGuard AI -->
+          <article class="brutal-card bg-white project-card reveal">
+            <div class="p-6">
+              <div class="flex gap-2 flex-wrap mb-4">
+                <span class="brutal-tag text-xs">AgriTech/AI</span>
+                <span class="brutal-tag text-xs bg-white">React</span>
+                <span class="brutal-tag text-xs bg-white">Vite</span>
+                <span class="brutal-tag text-xs bg-white">Gemini</span>
+              </div>
+              <h3 class="font-display text-2xl uppercase mb-2">FloraGuard AI</h3>
+              <p class="font-bold text-sm mb-2">Offline-capable plant-disease diagnosis in the browser.</p>
+              <button class="project-expand-btn" onclick="this.closest('.project-card').classList.toggle('expanded')">[ VIEW DETAILS ↓ ]</button>
+              <div class="project-details">
+                <div class="mt-4 p-4 bg-yellow border-3 border-black">
+                  <p class="font-bold text-sm mb-2"><strong>Problem:</strong> Plant diseases need a fast diagnosis, often in places where the internet connection is poor.</p>
+                  <p class="font-bold text-sm mb-2"><strong>Approach:</strong> An in-browser pixel engine instantly flags lesions, chlorosis and necrosis on a leaf photo; Gemini 2.0 Flash then adds a deeper analysis with chemical treatments and organic remedies. Works from upload, camera or voice.</p>
+                  <p class="font-bold text-sm"><strong>Impact:</strong> An instant first-pass diagnosis on the device, with AI depth when a connection is available.</p>
+                </div>
+              </div>
+              <a href="https://github.com/Bhavish-S/LeafCure" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-black text-white w-full text-center text-lg mt-4">VIEW ON GITHUB <span class="project-arrow">↗</span></a>
+            </div>
+          </article>
+
+          <!-- Budget Allocator -->
+          <article class="brutal-card bg-white project-card reveal">
+            <div class="p-6">
+              <div class="flex gap-2 flex-wrap mb-4">
+                <span class="brutal-tag text-xs">FinTech/Algorithms</span>
+                <span class="brutal-tag text-xs bg-white">React</span>
+                <span class="brutal-tag text-xs bg-white">Supabase</span>
+                <span class="brutal-tag text-xs bg-white">Recharts</span>
+              </div>
+              <h3 class="font-display text-2xl uppercase mb-2">Budget Allocator</h3>
+              <p class="font-bold text-sm mb-2">Optimal investment allocation with dynamic programming.</p>
+              <button class="project-expand-btn" onclick="this.closest('.project-card').classList.toggle('expanded')">[ VIEW DETAILS ↓ ]</button>
+              <div class="project-details">
+                <div class="mt-4 p-4 bg-yellow border-3 border-black">
+                  <p class="font-bold text-sm mb-2"><strong>Problem:</strong> Choosing which investments to fund from a fixed budget usually comes down to guesswork.</p>
+                  <p class="font-bold text-sm mb-2"><strong>Approach:</strong> The 0/1 knapsack dynamic-programming algorithm runs in a Supabase Edge Function to find the subset that maximises total return without exceeding the budget; React + TypeScript front end with Recharts charts and Google sign-in.</p>
+                  <p class="font-bold text-sm"><strong>Impact:</strong> A mathematically optimal mix instead of a guess, shown visually.</p>
+                </div>
+              </div>
+              <a href="https://github.com/Bhavish-S/budget-allocator" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-black text-white w-full text-center text-lg mt-4">VIEW ON GITHUB <span class="project-arrow">↗</span></a>
             </div>
           </article>
         </div>
