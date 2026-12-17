@@ -356,7 +356,8 @@ code.kbd, .kbd {
 :root[data-theme="dark"] .sol-filter.is-active span { background: #1A1D20; color: var(--c-yellow); }
 :root[data-theme="dark"] .sol-count { --c-black: #1A1D20; border-color: #1A1D20; }
 
-.client-also { opacity: 0.85; }
+/* Odd last tile spans the full row so the grid stays balanced */
+.client-systems li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 /* Case-study link on project cards */
 .case-link {

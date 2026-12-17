@@ -166,6 +166,8 @@
     clients: () => print(
       '<span class="ok">[client]</span> Maharaja Institute of Technology Mysore\n' +
       '         No-Due Portal · AcadOps · College ERP · Hall Ticket Generator\n' +
+      '         Exam Management System · NIRF Data Portal · OBE CO-PO Attainment\n' +
+      '         MITM PlacePro · MRF (Maharaja Research Foundation)\n' +
       '         "…processes have become more efficient, transparent, and user-friendly." — Principal\n' +
       '<span class="err">[client]</span> ██████████  <span class="muted">confidential (NDA)</span>\n' +
       '<span class="err">[client]</span> ███████     <span class="muted">confidential (NDA)</span>'),
