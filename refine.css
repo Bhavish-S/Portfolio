@@ -1,0 +1,185 @@
+/* ==========================================================================
+   REFINE — V14 fine-tuning layer (loaded last on every page)
+   Same content, same neubrutalist identity — tightened system:
+   one type scale, one section rhythm, consistent cards & labels,
+   and swipeable card rows on phones.
+   ========================================================================== */
+
+:root {
+  /* Type scale */
+  --fs-label: 0.75rem;     /* mono labels, tags, badges */
+  --fs-label-sm: 0.6875rem;
+  --fs-h2: clamp(2.75rem, 1.55rem + 4.1vw, 5.25rem);
+  --fs-h3-lg: clamp(1.9rem, 1.45rem + 1.6vw, 2.75rem);
+
+  /* Rhythm */
+  --section-y: clamp(4.5rem, 3rem + 5vw, 7.5rem);
+  --head-gap: clamp(1.75rem, 1.2rem + 1.5vw, 2.75rem);
+
+  /* Card system */
+  --card-lift: translate(-3px, -3px);
+  --card-shadow-hover: 7px 7px 0 var(--c-black);
+}
+
+/* ---------- 1. Section rhythm: every section breathes the same ---------- */
+main > section:not(#hero):not(.glance) {
+  margin-top: 0 !important;
+  padding-top: var(--section-y) !important;
+  padding-bottom: var(--section-y) !important;
+}
+main > .glance { margin-top: 0 !important; padding-top: 0; padding-bottom: var(--section-y); }
+main > .tape-wrap { margin-top: 0 !important; }
+/* Back-to-back sections without a background share one gap, not two */
+main > section#journey.journey,
+main > section#terminal.terminal-section { padding-top: 0 !important; }
+footer { margin-top: 0 !important; }
+
+/* Section header block: chip → heading → content, always the same gaps */
+main section .section-meta { margin-bottom: 1.25rem !important; }
+
+/* ---------- 2. One heading size for every section ---------- */
+main h2.font-display {
+  font-size: var(--fs-h2) !important;
+  line-height: 0.95 !important;
+  letter-spacing: 0.02em;
+  margin-bottom: var(--head-gap) !important;
+}
+/* Headings that sit in a two-column header keep their own spacing */
+.founder-head h2.font-display,
+.sol-head h2.font-display,
+.company-main h2.font-display { margin-bottom: 0 !important; }
+.company-main h2.font-display { margin-bottom: 0.5rem !important; }
+.experience h2.font-display { font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.75rem) !important; }
+.contact h2.font-display { margin-bottom: 1rem !important; }
+
+/* Sub-headings inside sections ("The founding team", "What we build"…) */
+main h3.font-display.text-4xl { font-size: var(--fs-h3-lg); margin-top: clamp(2.5rem, 2rem + 2vw, 4rem) !important; }
+
+/* Projects header now aligns left like every other section */
+#projects .section-meta, #projects h2.font-display { text-align: left !important; }
+
+/* ---------- 3. Small mono labels: two sizes, one letter-spacing ---------- */
+.brutal-chip { font-size: var(--fs-label); letter-spacing: 0.06em; padding: 0.45rem 0.9rem; }
+.brutal-badge { font-size: var(--fs-label-sm); letter-spacing: 0.06em; }
+.brutal-tag.text-xs,
+.lab-tag, .sol-feats li, .pillar-tag, .svc-num,
+.founder-num, .founder-role, .sol-cat, .client-live,
+.glance-label, .meta-row dt, .shell-hints button,
+.case-link, .founder-link, .project-expand-btn {
+  font-size: var(--fs-label-sm) !important;
+  letter-spacing: 0.06em;
+}
+.brutal-tag { letter-spacing: 0.04em; }
+.glance-label { line-height: 1.45; }
+
+/* Body copy: comfortable measure + rhythm */
+main p { text-wrap: pretty; }
+main h2, main h3, main h4 { text-wrap: balance; }
+
+/* ---------- 4. Card system: same border, same lift ---------- */
+.project-card:hover,
+.skill-group:hover,
+.capability-card:hover,
+.founder-card:hover,
+.sol-card:hover,
+.journey-card:hover,
+.studio-services .brutal-card:hover,
+.cert-grid article:hover,
+.achievements .brutal-card:hover {
+  transform: var(--card-lift);
+  box-shadow: var(--card-shadow-hover);
+}
+.founder-card.is-me:hover { box-shadow: 7px 7px 0 var(--c-red), 7px 7px 0 2px var(--c-black); }
+
+/* Project cards: calmer action button, tidier body */
+.project-card > .p-6 { display: flex; flex-direction: column; height: 100%; }
+.project-card > .p-6 > a.brutal-btn,
+.project-card > .p-6 > span.brutal-btn {
+  margin-top: auto !important;
+  font-size: 1.05rem;
+  min-height: 0;
+  padding: 0.7rem 1rem;
+}
+.project-card > .p-6 > .case-link { margin-bottom: 0.75rem; }
+.project-card > .p-6 > .project-expand-btn,
+.project-card > .p-6 > .case-link { align-self: flex-start; text-align: left; }
+.project-card > .p-6 > a.brutal-btn + a.brutal-btn { margin-top: 0.75rem !important; }
+.project-card > .p-6 > .flex-wrap:first-child { margin-bottom: 1.1rem; }
+.project-card h3 { line-height: 1.05; }
+
+/* Certification cards: equal heights in the grid */
+.cert-grid > * { height: 100%; }
+
+/* ---------- 5. About: fix the portrait/text overlap ---------- */
+.about .main-grid { align-items: start; }
+.about-visual .image-stack { height: auto !important; }
+
+/* ---------- 6. Buttons & links: consistent press feel ---------- */
+.brutal-btn { letter-spacing: 0.04em; }
+.brutal-btn:focus-visible,
+.sol-filter:focus-visible,
+.theme-toggle:focus-visible { outline: 3px solid var(--c-blue); outline-offset: 3px; }
+
+/* Navbar: slightly roomier links */
+.nav-links { gap: clamp(1.25rem, 0.5rem + 1.6vw, 2.25rem); }
+.nav-link { font-size: 0.8125rem; letter-spacing: 0.08em; }
+
+/* ---------- 7. Phones: swipeable card rows instead of long stacks ---------- */
+@media (max-width: 768px) {
+  :root { --section-y: 4rem; }
+
+  .sol-grid,
+  .founder-grid,
+  .studio-services,
+  .lab-grid,
+  .pillars {
+    display: grid !important;
+    grid-auto-flow: column;
+    grid-template-columns: none !important;
+    grid-auto-columns: 84%;
+    gap: 1rem !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    margin-inline: -1rem;
+    padding: 0.5rem 1rem 1.25rem;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sol-grid > *, .founder-grid > *, .studio-services > *, .lab-grid > *, .pillars > * {
+    scroll-snap-align: start;
+  }
+  .pillars { grid-auto-columns: 78%; padding-top: 1.25rem; }
+  /* Reveal-on-scroll can't see cards that are off to the side: show them */
+  .sol-grid .reveal, .founder-grid .reveal, .studio-services .reveal, .lab-grid .reveal, .pillars .reveal {
+    opacity: 1 !important; transform: none !important;
+  }
+
+  /* "Swipe" hint under each row */
+  .swipe-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: var(--fs-label-sm);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-top: 0.25rem;
+  }
+  .swipe-hint::after { content: '→'; animation: swipe-nudge 1.6s ease-in-out infinite; }
+  @keyframes swipe-nudge { 50% { transform: translateX(6px); } }
+
+  /* Solution filters: one swipeable row instead of three wrapped lines */
+  .sol-filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1rem; padding: 0.25rem 1rem 0.75rem; scrollbar-width: none; }
+  .sol-filters::-webkit-scrollbar { display: none; }
+  .sol-filter { flex: 0 0 auto; }
+
+  main h2.font-display { font-size: clamp(2.5rem, 1.6rem + 5vw, 3.25rem) !important; }
+  .experience h2.font-display { font-size: 2.5rem !important; }
+  main h3.font-display.text-4xl { margin-top: 2.5rem !important; }
+}
+@media (min-width: 769px) { .swipe-hint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .swipe-hint::after { animation: none; } }
