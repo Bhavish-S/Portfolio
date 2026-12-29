@@ -183,3 +183,9 @@ main h2, main h3, main h4 { text-wrap: balance; }
 }
 @media (min-width: 769px) { .swipe-hint { display: none; } }
 @media (prefers-reduced-motion: reduce) { .swipe-hint::after { animation: none; } }
+
+/* ---------- 8. Clients: the confidential panel follows the long MIT card ---------- */
+@media (min-width: 1025px) {
+  .client-grid { align-items: start; }
+  .client-confidential { position: sticky; top: 6.5rem; }
+}
